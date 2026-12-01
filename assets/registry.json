@@ -1,0 +1,38 @@
+{
+  "notes": "Asset registry. Search here before creating any asset; register every new one. Procedural assets live in code; 'source' points at it.",
+  "updated": "2026-12-01",
+  "characters": [
+    { "id": "ahan", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved", "states": ["ep1", "ep2", "ep3", "ep3_after_mark", "ep4", "ep5"] },
+    { "id": "mira", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved", "states": ["default", "token_glow"] },
+    { "id": "dantak", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved", "states": ["default", "transformed", "defeated"] },
+    { "id": "soldier", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved", "variants": ["sword", "spear"] },
+    { "id": "villager", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved", "variants": 4 },
+    { "id": "vairaj", "universe": "ashes-of-dharma", "source": "creative/story-bibles/ashes-of-dharma/characters.json", "status": "approved" },
+    { "id": "wanderer", "universe": "poc", "source": "episodes/poc/poc-001/episode.json", "status": "temporary" }
+  ],
+  "bodyTypes": [
+    { "id": "blocky_humanoid", "source": "renderer/engine/character.js" },
+    { "id": "blocky_humanoid_heavy", "source": "renderer/engine/character.js" }
+  ],
+  "accessories": {
+    "source": "renderer/engine/accessories.js",
+    "hair": ["hair_short", "hair_ponytail", "hair_long_braid", "lashes"],
+    "headwear": ["helmet_dark", "helmet_closed", "crown_silhouette"],
+    "clothing_armour": ["leather_chestplate", "shoulder_pads", "wrist_guards", "long_tunic", "maroon_shawl", "iron_armour", "bronze_trim", "armour_spikes", "chains"],
+    "props_worn": ["copper_jewellery", "copper_token", "chest_symbol"],
+    "weapons": ["sword_steel", "sword_heavy_dark", "weapon_sword_or_spear"],
+    "states": ["light_injuries", "damaged_armour", "torn_right_sleeve", "corruption_mark_small", "corruption_mark_spreading", "sword_golden_flame", "token_glow", "chest_symbol_bright", "corruption_leaving"]
+  },
+  "environments": [
+    { "id": "night_forest_path", "universe": "poc", "source": "renderer/engine/environment.js", "status": "temporary" }
+  ],
+  "props": [
+    { "id": "lantern", "universe": "poc", "source": "renderer/engine/props.js", "status": "temporary" },
+    { "id": "glowing_eyes", "universe": "shared", "source": "renderer/engine/props.js", "status": "reusable" }
+  ],
+  "planned": {
+    "environments": ["vayugram_village", "vayugram_temple", "temple_chamber", "escape_passage", "forgotten_shrine", "vardhan_fortress", "prophecy_chamber", "the_deep"],
+    "effects": ["fire", "smoke", "ash_falling", "ash_rising", "golden_energy", "black_roots", "flame_burst", "storm_lightning", "golden_sword_flame_vfx", "corruption_aura"],
+    "animations": ["run", "sword_attack", "sword_block", "thrown", "fall", "kneel", "meditate", "lift", "drag", "charge", "jump_down"]
+  }
+}

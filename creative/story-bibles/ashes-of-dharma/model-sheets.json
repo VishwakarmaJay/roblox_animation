@@ -1,0 +1,69 @@
+{
+  "library": "creative/story-bibles/ashes-of-dharma/characters.json",
+  "sheets": [
+    {
+      "id": "01-main-cast",
+      "title": "Main cast — front and back",
+      "width": 2400, "height": 1700,
+      "rows": [
+        [
+          { "id": "ahan", "state": "ep1", "label": "Ahan" },
+          { "id": "mira", "state": "default", "label": "Mira" },
+          { "id": "dantak", "state": "default", "label": "Dantak" },
+          { "id": "vairaj", "label": "King Vairaj (silhouette)" }
+        ],
+        [
+          { "id": "ahan", "state": "ep1", "yaw": 2.6, "label": "Ahan — back" },
+          { "id": "mira", "state": "default", "yaw": 2.6, "label": "Mira — back" },
+          { "id": "dantak", "state": "default", "yaw": 2.6, "label": "Dantak — back" },
+          { "id": "vairaj", "yaw": 2.6, "label": "Vairaj — back" }
+        ]
+      ]
+    },
+    {
+      "id": "02-extras",
+      "title": "Soldiers and villagers",
+      "width": 2800, "height": 1700,
+      "rows": [
+        [
+          { "id": "soldier", "variant": 0, "label": "Soldier (sword)" },
+          { "id": "soldier", "variant": 1, "label": "Soldier (spear)" },
+          { "id": "villager", "variant": 0, "label": "Villager A" },
+          { "id": "villager", "variant": 1, "label": "Villager B" },
+          { "id": "villager", "variant": 2, "label": "Villager C" },
+          { "id": "villager", "variant": 3, "label": "Villager D" }
+        ],
+        [
+          { "id": "soldier", "variant": 0, "yaw": 0.7, "label": "Soldier — 3/4" },
+          { "id": "soldier", "variant": 1, "yaw": 0.7, "label": "Soldier — 3/4" },
+          { "id": "villager", "variant": 0, "yaw": 0.7, "label": "Villager A — 3/4" },
+          { "id": "villager", "variant": 1, "yaw": 0.7, "label": "Villager B — 3/4" },
+          { "id": "villager", "variant": 2, "yaw": 0.7, "label": "Villager C — 3/4" },
+          { "id": "villager", "variant": 3, "yaw": 0.7, "label": "Villager D — 3/4" }
+        ]
+      ]
+    },
+    {
+      "id": "03-story-states",
+      "title": "Story states across the season",
+      "width": 2800, "height": 1700,
+      "rows": [
+        [
+          { "id": "ahan", "state": "ep1", "yaw": 0.6, "label": "Ahan Ep1" },
+          { "id": "ahan", "state": "ep2", "yaw": 0.6, "label": "Ahan Ep2" },
+          { "id": "ahan", "state": "ep3", "yaw": 0.6, "label": "Ahan Ep3" },
+          { "id": "ahan", "state": "ep3_after_mark", "yaw": 0.6, "label": "Ahan Ep3 marked" },
+          { "id": "ahan", "state": "ep4", "yaw": 0.6, "label": "Ahan Ep4" },
+          { "id": "ahan", "state": "ep5", "yaw": 0.6, "label": "Ahan Ep5" }
+        ],
+        [
+          { "id": "dantak", "state": "default", "yaw": 0.4, "label": "Dantak" },
+          { "id": "dantak", "state": "transformed", "yaw": 0.4, "label": "Dantak transformed" },
+          { "id": "dantak", "state": "defeated", "yaw": 0.4, "label": "Dantak defeated" },
+          { "id": "mira", "state": "default", "yaw": 0.4, "label": "Mira" },
+          { "id": "mira", "state": "token_glow", "yaw": 0.4, "label": "Mira token glow" }
+        ]
+      ]
+    }
+  ]
+}

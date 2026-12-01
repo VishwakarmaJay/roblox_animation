@@ -4,18 +4,16 @@
 //   npm run make -- --profile final
 //   npm run make -- --shot s02            # force re-render of one shot only
 //   npm run make -- --force               # re-render every shot
-import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { ROOT, startServer } from './server.mjs';
 import { validateEpisode, shotOffsets } from './spec.mjs';
 import { FFMPEG, run, countFrames, buildSoundtrack, writeCaptions, validateFinal } from './media.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const arg = (name, dflt) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : dflt; };
 const flag = (name) => argv.includes(`--${name}`);
@@ -28,23 +26,6 @@ const headed = flag('headed');
 
 const log = (...m) => console.log(`[${new Date().toISOString().slice(11, 19)}]`, ...m);
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
-
-// ---------- static file server restricted to the folders the renderer needs ----------
-const ALLOWED = ['renderer/', 'episodes/', 'node_modules/three/'];
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
-function startServer() {
-  const server = http.createServer((req, res) => {
-    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '');
-    const abs = path.resolve(ROOT, rel);
-    const relNorm = path.relative(ROOT, abs).split(path.sep).join('/');
-    if (!ALLOWED.some((p) => relNorm.startsWith(p)) || relNorm.includes('..') || !fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
-      res.writeHead(404); return res.end();
-    }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(abs)] || 'application/octet-stream' });
-    fs.createReadStream(abs).pipe(res);
-  });
-  return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
-}
 
 // ---------- hardware sampling (GPU via nvidia-smi, system RAM via os) ----------
 function startMonitor() {

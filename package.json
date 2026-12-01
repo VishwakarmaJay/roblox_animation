@@ -6,7 +6,8 @@
     "scripts":  {
                     "make":  "node tools/make.mjs",
                     "preview":  "node tools/make.mjs --profile preview",
-                    "final":  "node tools/make.mjs --profile final"
+                    "final":  "node tools/make.mjs --profile final",
+                    "sheets":  "node tools/model-sheet.mjs"
                 },
     "keywords":  [
 

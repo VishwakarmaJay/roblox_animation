@@ -2,6 +2,7 @@
   "universe": "ashes-of-dharma",
   "status": "locked",
   "lockedOn": "2026-12-01",
+  "designsApproved": "2026-12-01 (model sheets in output/model-sheets/ashes-of-dharma/)",
   "notes": "Canonical block-style designs. The engine must read these; episodes may only select a defined variant/state, never override colours or proportions.",
   "characters": [
     {
@@ -47,8 +48,8 @@
         "shawl": "#7a1f2b",
         "jewellery": "#b87333"
       },
-      "accessories": ["hair_long_braid", "maroon_shawl", "copper_jewellery", "copper_token"],
-      "states": { "default": [] },
+      "accessories": ["hair_long_braid", "lashes", "long_tunic", "maroon_shawl", "copper_jewellery", "copper_token"],
+      "states": { "default": [], "token_glow": ["token_glow"] },
       "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "TNI", "speakerId": 9, "lengthScale": 1.0, "filters": null }
     },
     {

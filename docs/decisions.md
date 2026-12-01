@@ -2,6 +2,12 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-01 — Character asset system
+- Characters are fully data-driven: `characters.json` gives the body type, scale, colours, accessories and named story states, and `renderer/engine/accessories.js` holds the 31 reusable parts. Episodes pick a state; they never override a look.
+- Handedness: characters face +z, so their own right side is −x. Ahan's corruption mark is on his right arm.
+- Red emissive is kept at 1.0–1.8 intensity; brighter values tone-map to orange or white.
+- Review tool: `npm run sheets` renders model sheets to `output/model-sheets/<universe>/`.
+
 ## 2026-12-01 — Ashes of Dharma locked as Season 1
 - The creator's 5 × 30 s script is locked. The bible is in `creative/story-bibles/ashes-of-dharma/`, the season in `creative/seasons/ashes-of-dharma-s01/`.
 - All 7 script fixes in `script-notes.md` were approved and applied as `script.md` v1.1 (the production script). `script-original.md` stays as the creator's v1.0.

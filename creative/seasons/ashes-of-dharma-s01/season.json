@@ -1,0 +1,17 @@
+{
+  "id": "ashes-of-dharma-s01",
+  "universe": "ashes-of-dharma",
+  "title": "Ashes of Dharma — Season 1",
+  "status": "locked",
+  "lockedOn": "2026-12-01",
+  "usage": "non-commercial",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "episodeSeconds": 30 },
+  "episodes": [
+    { "number": 1, "id": "aod-s01e01", "title": "The Last Bell", "locations": ["vayugram_village", "vayugram_temple"], "status": "script" },
+    { "number": 2, "id": "aod-s01e02", "title": "The King's Harvest", "locations": ["vayugram_temple", "temple_chamber"], "status": "script" },
+    { "number": 3, "id": "aod-s01e03", "title": "The Mark of Corruption", "locations": ["vayugram_village", "vayugram_temple", "escape_passage"], "status": "script" },
+    { "number": 4, "id": "aod-s01e04", "title": "The Flame Within", "locations": ["forgotten_shrine", "escape_passage"], "status": "script" },
+    { "number": 5, "id": "aod-s01e05", "title": "A World Left to Save", "locations": ["vardhan_fortress", "prophecy_chamber", "the_deep"], "status": "script" }
+  ],
+  "script": { "production": "script.md", "version": "1.1", "original": "script-original.md", "notes": "script-notes.md" }
+}

@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "preview": { "width": 540, "height": 960, "crf": 23, "shadowMapSize": 1024, "bloom": true },
+    "final": { "width": 1080, "height": 1920, "crf": 18, "shadowMapSize": 2048, "bloom": true }
+  },
+  "export": {
+    "videoCodec": "libx264",
+    "pixelFormat": "yuv420p",
+    "preset": "medium",
+    "audioCodec": "aac",
+    "audioBitrate": "192k",
+    "audioSampleRate": 48000
+  },
+  "browser": {
+    "channel": "msedge",
+    "args": ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--force_high_performance_gpu"]
+  },
+  "maxShotRetries": 2
+}

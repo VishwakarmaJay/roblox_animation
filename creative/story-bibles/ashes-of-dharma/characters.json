@@ -1,0 +1,122 @@
+{
+  "universe": "ashes-of-dharma",
+  "status": "locked",
+  "lockedOn": "2026-12-01",
+  "notes": "Canonical block-style designs. The engine must read these; episodes may only select a defined variant/state, never override colours or proportions.",
+  "characters": [
+    {
+      "id": "ahan",
+      "name": "Ahan",
+      "role": "hero",
+      "body": "blocky_humanoid",
+      "scale": 1.0,
+      "colors": {
+        "skin": "#a8693f",
+        "hair": "#141010",
+        "shirt": "#2e2a6b",
+        "pants": "#2a2522",
+        "shoes": "#3b2a1e",
+        "eyes": "#141414",
+        "armour": "#6b4423",
+        "wristGuards": "#5a3a20"
+      },
+      "accessories": ["hair_ponytail", "leather_chestplate", "shoulder_pads", "wrist_guards", "sword_steel"],
+      "states": {
+        "ep1": [],
+        "ep2": ["light_injuries"],
+        "ep3": ["damaged_armour", "light_injuries"],
+        "ep3_after_mark": ["damaged_armour", "corruption_mark_small"],
+        "ep4": ["torn_right_sleeve", "corruption_mark_spreading"],
+        "ep5": ["torn_right_sleeve", "corruption_mark_spreading", "sword_golden_flame"]
+      },
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "ASI", "speakerId": 10, "lengthScale": 1.0, "filters": null }
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "role": "deuteragonist",
+      "body": "blocky_humanoid",
+      "scale": 0.94,
+      "colors": {
+        "skin": "#b77a50",
+        "hair": "#120d0d",
+        "shirt": "#efe3c8",
+        "pants": "#e6d7b6",
+        "shoes": "#5a3a24",
+        "eyes": "#141414",
+        "shawl": "#7a1f2b",
+        "jewellery": "#b87333"
+      },
+      "accessories": ["hair_long_braid", "maroon_shawl", "copper_jewellery", "copper_token"],
+      "states": { "default": [] },
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "TNI", "speakerId": 9, "lengthScale": 1.0, "filters": null }
+    },
+    {
+      "id": "dantak",
+      "name": "Dantak",
+      "role": "antagonist",
+      "body": "blocky_humanoid_heavy",
+      "scale": 1.2,
+      "colors": {
+        "skin": "#1b1c1f",
+        "hair": "#1b1c1f",
+        "shirt": "#1b1c1f",
+        "pants": "#232428",
+        "shoes": "#141416",
+        "eyes": "#ff2a1a",
+        "trim": "#8c6a2f",
+        "chestSymbol": "#050505",
+        "chestSymbolGlow": "#ff2a1a"
+      },
+      "accessories": ["helmet_dark", "iron_armour", "bronze_trim", "chest_symbol", "sword_heavy_dark"],
+      "states": {
+        "default": [],
+        "transformed": ["armour_spikes", "chest_symbol_bright", "chains"],
+        "defeated": ["corruption_leaving"]
+      },
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-john-medium", "speaker": null, "speakerId": null, "lengthScale": 1.15, "filters": "asetrate=22050*0.82,aresample=48000,atempo=1/0.82,lowshelf=g=4:f=180,aecho=0.8:0.6:45|90:0.25|0.15" }
+    },
+    {
+      "id": "soldier",
+      "name": "Corrupted Soldier",
+      "role": "template",
+      "body": "blocky_humanoid",
+      "scale": 1.05,
+      "colors": {
+        "skin": "#202126",
+        "hair": "#202126",
+        "shirt": "#26272d",
+        "pants": "#1d1e22",
+        "shoes": "#121214",
+        "eyes": "#ff2a1a"
+      },
+      "accessories": ["helmet_closed", "weapon_sword_or_spear"],
+      "voice": null
+    },
+    {
+      "id": "villager",
+      "name": "Villager",
+      "role": "template",
+      "body": "blocky_humanoid",
+      "scale": 0.97,
+      "variants": [
+        { "skin": "#a8693f", "hair": "#1a1414", "shirt": "#8a6d4b", "pants": "#4e4234" },
+        { "skin": "#c68b5e", "hair": "#120d0d", "shirt": "#a3472f", "pants": "#3d3a33" },
+        { "skin": "#8f5a36", "hair": "#2a1d14", "shirt": "#5d6b4a", "pants": "#4a3b2c" },
+        { "skin": "#b77a50", "hair": "#0f0b0b", "shirt": "#c2a46b", "pants": "#5a4632" }
+      ],
+      "voice": null
+    },
+    {
+      "id": "vairaj",
+      "name": "King Vairaj",
+      "role": "silhouette",
+      "body": "blocky_humanoid",
+      "scale": 1.1,
+      "colors": { "silhouette": "#000000" },
+      "accessories": ["crown_silhouette"],
+      "rules": "Never lit, never speaks in Season 1.",
+      "voice": null
+    }
+  ]
+}

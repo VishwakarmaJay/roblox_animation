@@ -1,0 +1,88 @@
+# Hermes and Local Codex Setup
+
+Updated: 2026-12-11
+
+## Purpose
+
+Hermes is configured to use the Codex CLI installed on this Windows laptop, authenticated with the same ChatGPT account used by Codex. It does not use an OpenAI API key.
+
+This is an account bridge through the local Codex app-server, not a connection to the ChatGPT desktop/web interface or its conversation history. Model inference still runs online through OpenAI and consumes the account's available Codex usage. It is not local model inference and is subject to plan eligibility, rate limits, and usage caps.
+
+## Installed Components
+
+- Hermes Agent **v1.0.1**, installed with the official native Windows installer.
+- Hermes uses an isolated **Python 3.14.9** runtime under `%LOCALAPPDATA%\hermes`.
+- Codex CLI **0.174.0-alpha.17**, already installed and signed in with ChatGPT.
+- No API key was added to Hermes.
+- Hermes' background gateway, browser package, and computer-use package were skipped at install.
+- The Hermes installer prepared its own runtime tools, including Node.js and FFmpeg; project package dependencies were not changed for the Hermes install.
+
+Hermes is installed outside this repository. Open a new PowerShell window, start in this repository, and run:
+
+```powershell
+hermes
+```
+
+## Hermes Persona and Project Skills
+
+Project-owned guidance is under `.hermes/`:
+
+- [`SOUL.md`](../.hermes/SOUL.md) — project-specific studio persona; a copy is active as `%LOCALAPPDATA%\hermes\SOUL.md`.
+- [`studio-production`](../.hermes/skills/studio-production/SKILL.md) — production workflow and project constraints.
+- [`episode-spec-authoring`](../.hermes/skills/episode-spec-authoring/SKILL.md) — structured episode and shot specifications.
+- [`video-to-skill`](../.hermes/skills/video-to-skill/SKILL.md) — turn a user-provided tutorial/video into an inspected, attributable skill.
+
+This repository is trusted by Hermes for project skills. Hermes also has its bundled skills, including `youtube-content` and `manim-video`.
+
+The video-specific learning skill is ready, but no tutorial link or attachment was available when it was created. It has not imported the procedure of a particular video.
+
+## Authentication and Model Configuration
+
+Hermes stores its own Codex OAuth session in `%LOCALAPPDATA%\hermes`; the Codex CLI keeps its separate login under `%USERPROFILE%\.codex`. Both use OAuth for the same account. Keeping separate sessions avoids two programs refreshing the same rotating token.
+
+Verified Hermes settings:
+
+```yaml
+model:
+  provider: openai-codex
+  default: gpt-6.2-sol
+  openai_runtime: codex_app_server
+auth:
+  adopt_external_logins: false
+```
+
+The Codex app-server runtime reads the local Codex CLI login. Hermes' own OAuth login is also configured so Hermes-owned auxiliary tasks can authenticate without borrowing the Codex CLI token.
+
+## Codex Runtime Migration
+
+Hermes ran `hermes codex-runtime migrate`. It added a Hermes-managed section to `%USERPROFILE%\.codex\config.toml` containing the Hermes tool bridge and:
+
+```toml
+default_permissions = ":workspace"
+```
+
+This lets Codex write inside the active workspace. The migration preserved the existing Codex configuration, including the `node_repl` MCP server. The runtime migration is reversible:
+
+```powershell
+hermes config set model.openai_runtime auto
+```
+
+That switches Hermes back to its own agent loop; it can still use the `openai-codex` provider. The Codex app-server runtime has limitations: browser tools and Hermes loop tools such as `delegate_task`, `memory`, `session_search`, and `todo` are unavailable on this runtime. See the [Hermes Codex runtime guide](https://hermesagent.com/docs/user-guide/features/codex-app-server-runtime).
+
+Automatic discovery of Codex plugins timed out during migration (`plugin/list` exceeded its 8-second limit). No native Codex plugins were migrated. The Hermes tool bridge itself was migrated successfully, and the existing Codex config was retained.
+
+## Verification Notes
+
+- `codex login status` reported that Codex is logged in with ChatGPT.
+- `hermes auth status openai-codex` reported that Hermes is logged in.
+- Hermes configuration was checked for the Codex provider, `gpt-6.2-sol`, `codex_app_server`, and disabled external-login adoption.
+- The runtime migration completed and wrote its Hermes-managed Codex config section.
+- Hermes listed all three project skills as enabled.
+- No model prompt was sent as a smoke test, so end-to-end inference through Hermes was not separately exercised.
+
+## References
+
+- [Hermes providers](https://hermesagent.com/docs/integrations/providers)
+- [Codex app-server runtime](https://hermesagent.com/docs/user-guide/features/codex-app-server-runtime)
+- [Hermes security and borrowed CLI logins](https://hermesagent.com/docs/user-guide/security)
+- [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills)

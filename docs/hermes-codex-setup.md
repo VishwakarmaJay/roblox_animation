@@ -48,6 +48,21 @@ Project-owned guidance is under `.hermes/`:
 - [`studio-production`](../.hermes/skills/studio-production/SKILL.md) — spec-to-final workflow with a production-grade checklist (three.js + Node pipeline).
 - [`episode-spec-authoring`](../.hermes/skills/episode-spec-authoring/SKILL.md) — the real episode spec schema, anchors, voice lines and `npm run check`.
 
+Models: the orchestrator runs on `gpt-6-luna` (`model.default`); every subagent runs on `gpt-5.6-luna` (`delegation.model`).
+
+Hub skills installed 2026-12-11 into `%LOCALAPPDATA%\hermes\skills` (each was inspected first, and every installed file was scanned for injected instructions, secret requests and network/install commands):
+
+| Skill | Source | Use |
+|---|---|---|
+| `video-directing` | github.com/omer-metin/skills-for-antigravity | shot intent, pacing, coverage |
+| `camera-cinematography` | github.com/arjun988/blender-skills | lens and framing language (Blender-oriented) |
+| `sw-dialogue`, `sw-scene-craft`, `sw-story-structure`, `sw-character-conflict` | github.com/jtydhr88/screenwriting-skills | script and dialogue craft (largely Chinese text; ask for English output) |
+| `ffmpeg` | github.com/digitalsamba/agent-video-toolkit | FFmpeg recipes |
+| `threejs-3d` | ClawHub @openlark | three.js reference |
+| `hyperframes` (official) | heygen-com | optional HTML→MP4 titles/cards; its `setup.sh` installs a global npm CLI and headless Chrome, so it needs approval first |
+
+Rejected: `storyboard-creation` (needs the paid inference.sh CLI), `film-director` (built around Midjourney/MiniMax image prompts), `kanban-video-orchestrator` (official, but would compete with `studio-orchestrator`).
+
 Delegation: `delegation.max_concurrent_children: 3` in Hermes config (default 10) to keep the free account's usage in check. Verified 2026-12-11: Hermes picked `studio-orchestrator` on its own and ran two read-only subagents in parallel.
 - [`video-to-skill`](../.hermes/skills/video-to-skill/SKILL.md) — turn a user-provided tutorial/video into an inspected, attributable skill.
 

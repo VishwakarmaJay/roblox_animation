@@ -43,7 +43,7 @@ The system must be designed for repeatable production of entire seasons, not jus
 
 Installed and used by the pipeline:
 
-- Node.js (v26 at the time of writing). **Python is not installed** and is not required.
+- Node.js (v26 at the time of writing). Python 3.12 is installed but the pipeline does not use it; keep production code in Node.
 - Microsoft Edge, driven headless by `playwright-core` (`config/render.json` → `browser.channel: "msedge"`, D3D11 ANGLE, high-performance GPU).
 - FFmpeg (system install, plus `ffmpeg-static` / `ffprobe-static` from npm).
 - Piper TTS standalone Windows build in `vendor/piper/`, voice models in `vendor/voices/` (not in Git).

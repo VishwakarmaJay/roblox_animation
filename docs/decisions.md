@@ -2,6 +2,10 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-11 — Hermes models and hub skills
+- Orchestrator on `gpt-6-luna`, subagents on `gpt-5.6-luna` (free ChatGPT account).
+- 9 third-party skills installed after inspection (directing, cinematography, screenwriting, FFmpeg, three.js, optional HyperFrames); 3 rejected for paid dependencies or overlap. List and reasons: `docs/hermes-codex-setup.md`. Project skills and the bible override them.
+
 ## 2026-12-11 — Docs match the real stack; orchestrator + parallel subagents
 - `CLAUDE.md` and `AGENTS.md` rewritten for three.js + Node (Blender/Python removed from the production path); `AGENTS.md` is the Codex/Hermes copy and must be kept in sync.
 - New `npm run check -- --episode <path>`: validates a spec without touching the GPU, so parallel workers can verify their work while only the orchestrator renders.

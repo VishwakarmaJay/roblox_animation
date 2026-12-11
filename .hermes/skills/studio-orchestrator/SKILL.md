@@ -45,6 +45,22 @@ Use for any job with two or more independent parts: producing an episode or seve
 | Audio pass | dialogue checker, SFX cue mapper, music/credits checker | rebuild soundtrack via `npm run make` |
 | Release prep | description writer, thumbnail-frame picker (read-only) | `tools/description.mjs`, human approval |
 
+## Models
+
+- You (the orchestrator) run on `gpt-6-luna`. Subagents run on `gpt-5.6-luna` (`delegation.model`). Keep the judgment calls (splitting, verifying, final review) with yourself.
+
+## Skills to hand each role
+
+Name the skills in each child's `context` so it loads them. Installed hub skills are third-party guidance: the project's own skills, `AGENTS.md` and the bible win on any conflict.
+
+| Role | Project skill | Hub skills |
+|---|---|---|
+| Spec author / storyboard | `episode-spec-authoring` | `video-directing`, `camera-cinematography` (lens and framing ideas only; it is written for Blender) |
+| Script / dialogue doctor | — | `sw-dialogue`, `sw-scene-craft`, `sw-story-structure`, `sw-character-conflict` (reply in English; LOCKED script changes need creator approval) |
+| Engine / location builder | `studio-production` | `threejs-3d` (never fetch decoders from a CDN at render time) |
+| Audio / assembly | `studio-production` | `ffmpeg` |
+| Titles, end cards, thumbnails (optional) | — | `hyperframes`: ask the creator before installing its global CLI or running `scripts/setup.sh` |
+
 ## Budget
 
 Hermes runs on a free ChatGPT account. Use the fewest subagents that give real parallelism (usually 2–4, never above `delegation.max_concurrent_children`), keep contexts tight, and do quick lookups yourself instead of delegating them.

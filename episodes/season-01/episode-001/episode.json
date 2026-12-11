@@ -709,35 +709,35 @@
     },
     {
       "id": "sh03",
-      "name": "S2 close-up: \"The village is lost!\" / \"Not while I stand.\"",
-      "duration": 4,
+      "name": "S2 close-up: Mira says the village is lost",
+      "duration": 1.6,
       "camera": {
-        "fov": 34,
+        "fov": 48,
         "keys": [
           {
             "t": 0,
             "pos": [
-              -0.2,
-              2.35,
-              13.3
+              0.5,
+              2.8,
+              7.5
             ],
             "look": [
-              3.95,
-              1.9,
-              11.45
+              3.2,
+              1.45,
+              12.3
             ]
           },
           {
-            "t": 4,
+            "t": 1.6,
             "pos": [
-              0.15,
-              2.3,
-              13.1
+              0.5,
+              2.8,
+              7.5
             ],
             "look": [
-              3.95,
-              1.9,
-              11.45
+              3.2,
+              1.45,
+              12.3
             ]
           }
         ]
@@ -751,15 +751,104 @@
               0,
               12.3
             ],
-            "facing": 138
+            "facing": -150.6
           },
           {
             "action": "clip",
             "clip": "reach",
-            "start": 0.2,
+            "start": 0.1,
             "end": 1.3
           }
-        ],
+        ]
+      },
+      "objects": {
+        "beam": [
+          {
+            "t": 0,
+            "pos": [
+              6.881,
+              1.524,
+              12
+            ],
+            "rot": [
+              0,
+              0,
+              -0.7
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "at": [
+            8.27,
+            0.4,
+            12
+          ],
+          "radius": 1.7,
+          "height": 3.6,
+          "count": 60,
+          "size": 0.4,
+          "gain": 1.15,
+          "hot": "#ffb347",
+          "cool": "#e0300a",
+          "light": 24,
+          "seed": 301
+        },
+        {
+          "type": "smoke",
+          "at": [
+            8.4,
+            3.2,
+            12
+          ],
+          "height": 12,
+          "radius": 1.3,
+          "size": 1.5,
+          "count": 20,
+          "color": "#5a4a42",
+          "opacity": 0.38,
+          "seed": 302
+        }
+      ]
+    },
+    {
+      "id": "sh03b",
+      "name": "S2 close-up: Ahan promises to stand",
+      "duration": 2.4,
+      "camera": {
+        "fov": 48,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              1.3,
+              2.8,
+              16.5
+            ],
+            "look": [
+              4.1,
+              1.45,
+              11.3
+            ]
+          },
+          {
+            "t": 2.4,
+            "pos": [
+              1.3,
+              2.8,
+              16.5
+            ],
+            "look": [
+              4.1,
+              1.45,
+              11.3
+            ]
+          }
+        ]
+      },
+      "characters": {
         "ahan": [
           {
             "action": "place",
@@ -768,7 +857,7 @@
               0,
               11.3
             ],
-            "facing": -42
+            "facing": -28.3
           },
           {
             "action": "clip",
@@ -804,13 +893,13 @@
           ],
           "radius": 1.7,
           "height": 3.6,
-          "count": 90,
+          "count": 60,
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
           "cool": "#e0300a",
-          "light": 30,
-          "seed": 301
+          "light": 24,
+          "seed": 303
         },
         {
           "type": "smoke",
@@ -822,10 +911,10 @@
           "height": 12,
           "radius": 1.3,
           "size": 1.5,
-          "count": 30,
+          "count": 20,
           "color": "#5a4a42",
-          "opacity": 0.55,
-          "seed": 302
+          "opacity": 0.38,
+          "seed": 304
         }
       ]
     },
@@ -844,17 +933,17 @@
               10.6
             ],
             "look": [
-              0.2,
-              2.6,
-              6.8
+              -1.2,
+              1.7,
+              4.4
             ]
           },
           {
             "t": 2.6,
             "pos": [
-              2.9,
-              0.75,
-              10.4
+              3.1,
+              1.1,
+              12.8
             ],
             "look": [
               1,
@@ -945,33 +1034,6 @@
             "clip": "sword_ready",
             "start": 3.5
           }
-        ],
-        "ahan": [
-          {
-            "action": "place",
-            "at": [
-              4.1,
-              0,
-              11.3
-            ],
-            "facing": -133
-          },
-          {
-            "action": "clip",
-            "clip": "sword_ready",
-            "start": 0
-          }
-        ],
-        "mira": [
-          {
-            "action": "place",
-            "at": [
-              3.5,
-              0,
-              12.1
-            ],
-            "facing": -146.7
-          }
         ]
       },
       "objects": {
@@ -1001,10 +1063,10 @@
           ],
           "height": 3.5,
           "radius": 2.4,
-          "size": 1.6,
-          "count": 40,
+          "size": 1,
+          "count": 6,
           "color": "#4a3e3a",
-          "opacity": 0.5,
+          "opacity": 0.15,
           "wind": [
             0.4,
             0,
@@ -1121,7 +1183,7 @@
       "name": "S4 Ahan attacks; Dantak blocks and throws him into the wall",
       "duration": 3.4,
       "camera": {
-        "fov": 60,
+        "fov": 70,
         "keys": [
           {
             "t": 0,
@@ -1131,7 +1193,7 @@
               9.4
             ],
             "look": [
-              -3.9,
+              -1.9,
               1,
               4
             ]
@@ -1144,7 +1206,7 @@
               8.8
             ],
             "look": [
-              -4.6,
+              -3,
               1,
               4
             ]
@@ -1746,13 +1808,13 @@
       "shot": "sh03",
       "line": "e1_l1",
       "character": "mira",
-      "start": 0.35
+      "start": 0.12
     },
     {
-      "shot": "sh03",
+      "shot": "sh03b",
       "line": "e1_l2",
       "character": "ahan",
-      "start": 1.75
+      "start": 0.12
     },
     {
       "shot": "sh04",
@@ -2081,6 +2143,11 @@
     },
     {
       "from": "sh03",
+      "to": "sh03b",
+      "type": "cut"
+    },
+    {
+      "from": "sh03b",
       "to": "sh04",
       "type": "cut"
     },

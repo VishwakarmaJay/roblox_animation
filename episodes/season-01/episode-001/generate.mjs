@@ -55,33 +55,40 @@ const shots = [
       { type: 'sparks', at: [3.7, 2.55, 11.9], t0: 0.8, count: 30, color: '#ff9a3a', seed: 203 },
       { type: 'debris', at: [6.6, 0.4, 12], t0: 1.5, count: 12, color: '#3a2216', seed: 204 },
     ] },
-  { id: 'sh03', name: 'S2 close-up: "The village is lost!" / "Not while I stand."', duration: 4.0,
-    // Over-the-shoulder from behind Mira (street side) onto Ahan: vertical frames are too narrow for side-by-side two-shots.
-    // Longer lens from further back compresses the space: Mira's shoulder edges the frame, Ahan's face stays clear.
-    camera: cam(34, [0, [-0.2, 2.35, 13.3], [3.95, 1.9, 11.45]], [4, [0.15, 2.3, 13.1], [3.95, 1.9, 11.45]]),
+  { id: 'sh03', name: 'S2 close-up: Mira says the village is lost', duration: 1.6,
+    // Separate singles preserve vertical readability; no foreground shoulder blocks either face.
+    camera: cam(48, [0, [0.5, 2.8, 7.5], [3.2, 1.45, 12.3]], [1.6, [0.5, 2.8, 7.5], [3.2, 1.45, 12.3]]),
     characters: {
-      mira: [place(MIRA_RESCUE, face(MIRA_RESCUE, AHAN_RESCUE)), clip('reach', 0.2, { end: 1.3 })],
-      ahan: [place(AHAN_RESCUE, face(AHAN_RESCUE, MIRA_RESCUE)), clip('sword_ready', 0)],
+      mira: [place(MIRA_RESCUE, face(MIRA_RESCUE, [0.5, 0, 7.5])), clip('reach', 0.1, { end: 1.3 })],
     },
     objects: { beam: [beamKey(0, -0.7)] },
     effects: [
-      { type: 'fire', at: [8.27, 0.4, 12], radius: 1.7, height: 3.6, count: 90, size: 0.4, gain: 1.15, hot: '#ffb347', cool: '#e0300a', light: 30, seed: 301 },
-      { type: 'smoke', at: [8.4, 3.2, 12], height: 12, radius: 1.3, size: 1.5, count: 30, color: '#5a4a42', opacity: 0.55, seed: 302 },
+      { type: 'fire', at: [8.27, 0.4, 12], radius: 1.7, height: 3.6, count: 60, size: 0.4, gain: 1.15, hot: '#ffb347', cool: '#e0300a', light: 24, seed: 301 },
+      { type: 'smoke', at: [8.4, 3.2, 12], height: 12, radius: 1.3, size: 1.5, count: 20, color: '#5a4a42', opacity: 0.38, seed: 302 },
+    ] },
+  { id: 'sh03b', name: 'S2 close-up: Ahan promises to stand', duration: 2.4,
+    camera: cam(48, [0, [1.3, 2.8, 16.5], [4.1, 1.45, 11.3]], [2.4, [1.3, 2.8, 16.5], [4.1, 1.45, 11.3]]),
+    characters: {
+      ahan: [place(AHAN_RESCUE, face(AHAN_RESCUE, [1.3, 0, 16.5])), clip('sword_ready', 0)],
+    },
+    objects: { beam: [beamKey(0, -0.7)] },
+    effects: [
+      { type: 'fire', at: [8.27, 0.4, 12], radius: 1.7, height: 3.6, count: 60, size: 0.4, gain: 1.15, hot: '#ffb347', cool: '#e0300a', light: 24, seed: 303 },
+      { type: 'smoke', at: [8.4, 3.2, 12], height: 12, radius: 1.3, size: 1.5, count: 20, color: '#5a4a42', opacity: 0.38, seed: 304 },
     ] },
 
   // ---------------- Scene 3 — The Commander (7 s) ----------------
   { id: 'sh04', name: 'S3 Dantak emerges from the smoke; push in to his sigil', duration: 5.4,
-    camera: cam(52, [0, [3.1, 0.55, 10.6], [0.2, 2.6, 6.8]], [2.6, [2.9, 0.75, 10.4], [1.0, 2.4, 8.2]], [5.4, [2.2, 1.75, 9.55], [1.2, 1.75, 8.6]]),
+    camera: cam(52, [0, [3.1, 0.55, 10.6], [-1.2, 1.7, 4.4]], [2.6, [3.1, 1.1, 12.8], [1.0, 2.4, 8.2]], [5.4, [2.2, 1.75, 9.55], [1.2, 1.75, 8.6]]),
     characters: {
       dantak: [{ action: 'walk', from: [-1.2, 0, 4.4], to: DANTAK_STOP, start: 0, end: 2.6, stride: 1.4 }, clip('sword_raise', 3.4, { blendIn: 0.6 })],
       s1: [{ action: 'walk', from: [-1.5, 0, 12.6], to: [2.2, 0, 12.9], start: 0.6, end: 3.4 }, clip('sword_ready', 3.3)],
       s3: [{ action: 'walk', from: [4.3, 0, 6.0], to: [5.1, 0, 9.3], start: 0.9, end: 3.6 }, clip('sword_ready', 3.5)],
-      ahan: [place(AHAN_RESCUE, face(AHAN_RESCUE, DANTAK_STOP)), clip('sword_ready', 0)],
-      mira: [place([3.5, 0, 12.1], face([3.5, 0, 12.1], DANTAK_STOP))],
+
     },
     objects: { beam: [beamKey(0, -0.7)] },
     effects: [
-      { type: 'smoke', at: [-1.0, 0.0, 4.6], height: 3.5, radius: 2.4, size: 1.6, count: 40, color: '#4a3e3a', opacity: 0.5, wind: [0.4, 0, 0.3], seed: 401 },
+      { type: 'smoke', at: [-1.0, 0.0, 4.6], height: 3.5, radius: 2.4, size: 1.0, count: 6, color: '#4a3e3a', opacity: 0.15, wind: [0.4, 0, 0.3], seed: 401 },
       { type: 'aura', attach: { character: 'dantak', part: 'root' }, radius: 1.0, height: 2.8, count: 60, light: 10, seed: 402 },
       { type: 'fire', at: [8.27, 0.4, 12], radius: 1.7, height: 3.6, count: 70, size: 0.4, gain: 1.15, hot: '#ffb347', cool: '#e0300a', light: 25, seed: 403 },
     ] },
@@ -92,7 +99,7 @@ const shots = [
 
   // ---------------- Scene 4 — The Defeat (6 s) ----------------
   { id: 'sh06', name: 'S4 Ahan attacks; Dantak blocks and throws him into the wall', duration: 3.4,
-    camera: cam(60, [0, [0.4, 2.3, 9.4], [-3.9, 1.0, 4.0]], [3.4, [-0.4, 2.1, 8.8], [-4.6, 1.0, 4.0]]),
+    camera: cam(70, [0, [0.4, 2.3, 9.4], [-1.9, 1.0, 4.0]], [3.4, [-0.4, 2.1, 8.8], [-3.0, 1.0, 4.0]]),
     characters: {
       // Ahan starts 3.0 m from the wall face so the 2.8 m throw lands him just in front of it.
       ahan: [place([-3.0, 0, 4], 90), clip('sword_ready', 0), clip('sword_attack', 0.3), clip('thrown', 1.05, { hold: true })],
@@ -152,8 +159,8 @@ const ep = {
   environment: { ...L, location: 'vayugram_burning' }, props: [],
   shots,
   dialogue: [
-    { shot: 'sh03', line: 'e1_l1', character: 'mira', start: 0.35 },
-    { shot: 'sh03', line: 'e1_l2', character: 'ahan', start: 1.75 },
+    { shot: 'sh03', line: 'e1_l1', character: 'mira', start: 0.12 },
+    { shot: 'sh03b', line: 'e1_l2', character: 'ahan', start: 0.12 },
     { shot: 'sh04', line: 'e1_l3', character: 'dantak', start: 0.4 },
     { shot: 'sh05', line: 'e1_l4', character: 'ahan', start: 0.12 },
     { shot: 'sh09', line: 'e1_l5', character: 'mira', start: 0.15 },

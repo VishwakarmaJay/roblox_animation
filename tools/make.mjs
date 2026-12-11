@@ -108,6 +108,20 @@ async function main() {
   // 1. Validate spec.
   const epPath = path.join(ROOT, episodeRel);
   const ep = JSON.parse(fs.readFileSync(epPath, 'utf8'));
+  // Voice lines: dialogue entries may reference a pre-generated line by id (text, duration, file come from the manifest).
+  let voiceSrc = '';
+  if (ep.voiceLines) {
+    const manPath = path.join(ROOT, 'assets/audio/dialogue', ep.voiceLines, 'manifest.json');
+    if (!fs.existsSync(manPath)) throw new Error(`No voice lines for ${ep.voiceLines}: run npm run voices`);
+    voiceSrc = fs.readFileSync(manPath, 'utf8');
+    const man = JSON.parse(voiceSrc);
+    for (const d of ep.dialogue) {
+      if (!d.line) continue;
+      const L = man.lines[d.line];
+      if (!L) throw new Error(`Unknown voice line "${d.line}"`);
+      Object.assign(d, { text: d.text ?? L.text, character: d.character ?? L.character, end: +(d.start + L.duration).toFixed(3), file: L.file });
+    }
+  }
   const v = validateEpisode(ep);
   if (!v.ok) { console.error('Episode spec invalid:\n  ' + v.errors.join('\n  ')); process.exit(2); }
   const total = v.totalDuration, totalFrames = ep.shots.reduce((n, s) => n + Math.round(s.duration * ep.fps), 0);
@@ -122,9 +136,16 @@ async function main() {
   const saveManifest = () => fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 
   // Shot hash covers everything that affects its pixels: shot spec, shared scene data, profile and engine code.
-  const engineSrc = fs.readdirSync(path.join(ROOT, 'renderer/engine')).sort()
-    .map((f) => fs.readFileSync(path.join(ROOT, 'renderer/engine', f), 'utf8')).join('\n');
-  const shared = JSON.stringify([ep.characters, ep.props, ep.environment, ep.fps]);
+  const engineDir = path.join(ROOT, 'renderer/engine');
+  const engineSrc = fs.readdirSync(engineDir, { recursive: true }).map(String).sort()
+    .filter((f) => f.endsWith('.js'))
+    .map((f) => fs.readFileSync(path.join(engineDir, f), 'utf8')).join('\n');
+  // Referenced universe libraries (locked characters / locations) are part of every shot's inputs.
+  const libs = new Set([ep.environment?.library, ...ep.characters.map((c) => c.library)].filter(Boolean));
+  const libSrc = [...libs].sort().flatMap((u) => ['characters.json', 'locations.json'].map((f) => {
+    const p = path.join(ROOT, 'creative/story-bibles', u, f); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  })).join('\n');
+  const shared = JSON.stringify([ep.characters, ep.props, ep.environment, ep.fps, ep.dialogue]) + libSrc + voiceSrc;
   const hashFor = (s) => sha(JSON.stringify(s) + shared + JSON.stringify(profile) + engineSrc);
 
   // 2. Decide which shots need rendering.
@@ -172,7 +193,9 @@ async function main() {
   }
 
   // 4. Audio + captions.
-  log('  building soundtrack (offline TTS + synthesized SFX)');
+  log(ep.voiceMode === 'human-recordings'
+    ? '  building soundtrack (music + effects; human dialogue takes pending)'
+    : '  building soundtrack (offline TTS + synthesized SFX)');
   const tAudio = Date.now();
   const audio = await buildSoundtrack(ep, workDir, total);
   for (const c of audio.cues) if (c.warning) log(`  WARNING: ${c.warning}`);

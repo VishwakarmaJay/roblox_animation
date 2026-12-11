@@ -1,0 +1,35 @@
+{
+  "season": "ashes-of-dharma-s01",
+  "source": "script.md v1.1",
+  "notes": "Every spoken line of Season 1. 'text' is the caption (exactly as scripted); 'tts' is an optional pronunciation respelling for Piper; 'speed' < 1 is faster, > 1 slower (Piper length_scale multiplier); 'gain' in dB.",
+  "pronunciation": { "Vairaj": "Vy-raaj", "Ahan": "Uh-hun", "Kalki": "Kal-kee" },
+  "lines": [
+    { "id": "e1_l1", "episode": 1, "scene": 2, "character": "mira",   "text": "The village is lost!", "speed": 0.9, "gain": 2 },
+    { "id": "e1_l2", "episode": 1, "scene": 2, "character": "ahan",   "text": "Not while I stand.", "speed": 1.05 },
+    { "id": "e1_l3", "episode": 1, "scene": 3, "character": "dantak", "text": "By order of King Vairaj, this village is erased." },
+    { "id": "e1_l4", "episode": 1, "scene": 3, "character": "ahan",   "text": "Then erase me first!", "speed": 0.9, "gain": 2 },
+    { "id": "e1_l5", "episode": 1, "scene": 5, "character": "mira",   "text": "The temple is calling...", "speed": 1.15 },
+
+    { "id": "e2_l1", "episode": 2, "scene": 1, "character": "ahan",   "text": "What is this place?", "speed": 1.05 },
+    { "id": "e2_l2", "episode": 2, "scene": 1, "character": "mira",   "text": "Something older than this kingdom.", "speed": 1.1 },
+    { "id": "e2_l3", "episode": 2, "scene": 3, "character": "mira",   "text": "They're draining the living...", "speed": 1.1 },
+    { "id": "e2_l4", "episode": 2, "scene": 4, "character": "ahan",   "text": "King Vairaj...", "speed": 1.15 },
+    { "id": "e2_l5", "episode": 2, "scene": 5, "character": "dantak", "text": "You shouldn't have seen this." },
+
+    { "id": "e3_l1", "episode": 3, "scene": 1, "character": "mira",   "text": "They're taking the survivors!", "speed": 0.9, "gain": 2 },
+    { "id": "e3_l2", "episode": 3, "scene": 2, "character": "mira",   "text": "Everyone, follow me!", "speed": 0.9, "gain": 2 },
+    { "id": "e3_l3", "episode": 3, "scene": 3, "character": "dantak", "text": "You cannot fight what you do not understand." },
+    { "id": "e3_l4", "episode": 3, "scene": 4, "character": "mira",   "text": "Ahan! Move!", "speed": 0.85, "gain": 3 },
+    { "id": "e3_l5", "episode": 3, "scene": 5, "character": "dantak", "text": "Run. The mark will find you.", "speed": 1.1 },
+
+    { "id": "e4_l1", "episode": 4, "scene": 1, "character": "ahan",   "text": "What is happening to me?", "speed": 1.05 },
+    { "id": "e4_l2", "episode": 4, "scene": 2, "character": "mira",   "text": "It's feeding on your anger." },
+    { "id": "e4_l3", "episode": 4, "scene": 3, "character": "mira",   "text": "AHAN! STOP!", "tts": "Ahan! Stop!", "speed": 0.85, "gain": 3 },
+    { "id": "e4_l4", "episode": 4, "scene": 5, "character": "dantak", "text": "The old flame... impossible.", "speed": 1.1 },
+
+    { "id": "e5_l1", "episode": 5, "scene": 1, "character": "dantak", "text": "You should have stayed in the ashes." },
+    { "id": "e5_l2", "episode": 5, "scene": 3, "character": "ahan",   "text": "I will not become like you!", "speed": 0.92, "gain": 2 },
+    { "id": "e5_l3", "episode": 5, "scene": 4, "character": "dantak", "text": "The king is only the first servant... something older is waking.", "speed": 1.05 },
+    { "id": "e5_l4", "episode": 5, "scene": 5, "character": "ahan",   "text": "Then this world must survive until Kalki comes.", "speed": 1.05 }
+  ]
+}

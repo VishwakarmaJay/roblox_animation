@@ -1,8 +1,11 @@
 // Episode spec validation. Rejects malformed or inconsistent JSON before any rendering starts.
-const ACTIONS = new Set(['place', 'walk', 'turn', 'look', 'talk', 'react']);
-const PROP_EVENTS = new Set(['flicker', 'off', 'appear']);
+import { CLIPS } from '../renderer/engine/clips.js';
+
+const ACTIONS = new Set(['place', 'walk', 'run', 'jump', 'clip', 'turn', 'look', 'talk', 'react']);
+const PROP_EVENTS = new Set(['flicker', 'off', 'appear', 'unroll', 'drop']);
 const CAPTION_STYLES = new Set(['hook', 'dialogue', 'endcard']);
-const AUDIO_TYPES = new Set(['wind', 'footsteps', 'electric_crackle', 'sting', 'drone']);
+const AUDIO_TYPES = new Set(['wind', 'footsteps', 'electric_crackle', 'sting', 'drone', 'sample', 'music', 'sfx']);
+const EFFECTS = new Set(['fire', 'smoke', 'flow', 'stream', 'burst', 'aura', 'chain', 'sparks', 'debris', 'lightning']); // mirrors renderer/engine/effects.js
 
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isVec3 = (v) => Array.isArray(v) && v.length === 3 && v.every(isNum);
@@ -23,9 +26,11 @@ export function validateEpisode(ep) {
   const shotById = new Map();
   ep.characters.forEach((c, i) => {
     need(c, 'id', `$.characters[${i}]`, (v) => typeof v === 'string', 'id required');
+    if (c.library) return; // locked design from a universe library; resolved at render time
     for (const k of ['skin', 'hair', 'shirt', 'pants', 'shoes', 'eyes'])
       if (!/^#[0-9a-fA-F]{6}$/.test(c.colors?.[k] ?? '')) err(`$.characters[${i}].colors.${k}`, 'hex colour required');
   });
+  if (!ep.environment || !(ep.environment.preset || (ep.environment.location && ep.environment.library))) err('$.environment', 'preset, or location + library, required');
   ep.props.forEach((p, i) => need(p, 'position', `$.props[${i}]`, isVec3, '[x,y,z] required'));
 
   let total = 0;
@@ -44,11 +49,22 @@ export function validateEpisode(ep) {
       tracks.forEach((tr, j) => {
         const TP = `${P}.characters.${cid}[${j}]`;
         if (!ACTIONS.has(tr.action)) err(TP, `unknown action "${tr.action}"`);
-        if (tr.action === 'walk' && (!isVec3(tr.from) || !isVec3(tr.to) || !(tr.end > tr.start))) err(TP, 'walk needs from,to,start<end');
+        if (['walk', 'run', 'jump'].includes(tr.action) && (!isVec3(tr.from) || !isVec3(tr.to) || !(tr.end > tr.start))) err(TP, `${tr.action} needs from,to,start<end`);
+        if (tr.action === 'clip') {
+          if (!CLIPS[tr.clip]) err(TP, `unknown clip "${tr.clip}" (known: ${Object.keys(CLIPS).join(', ')})`);
+          if (!isNum(tr.start)) err(TP, 'clip needs start');
+        }
         if (['turn', 'talk'].includes(tr.action) && !(tr.end > tr.start)) err(TP, 'start<end required');
         if ('end' in tr && tr.end > s.duration + 1e-6) err(TP, 'ends after shot');
       });
     }
+    (s.effects || []).forEach((fx, j) => {
+      const FP = `${P}.effects[${j}]`;
+      if (!EFFECTS.has(fx.type)) err(FP, `unknown effect "${fx.type}"`);
+      if (fx.type === 'chain' && (!isVec3(fx.from) || !isVec3(fx.to))) err(FP, 'chain needs from,to');
+      if (fx.attach && !charIds.has(fx.attach.character)) err(FP, `attach: unknown character "${fx.attach.character}"`);
+      if (fx.at && !isVec3(fx.at)) err(FP, 'at must be [x,y,z]');
+    });
     for (const [pid, evs] of Object.entries(s.props || {})) {
       if (!propIds.has(pid)) err(`${P}.props.${pid}`, 'unknown prop');
       evs.forEach((ev, j) => { if (!PROP_EVENTS.has(ev.event)) err(`${P}.props.${pid}[${j}]`, `unknown event "${ev.event}"`); });

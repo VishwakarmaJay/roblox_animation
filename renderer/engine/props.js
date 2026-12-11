@@ -46,13 +46,62 @@ function glowingEyes() {
   };
 }
 
-export const PROP_TYPES = { lantern, glowing_eyes: glowingEyes };
+function canvasMaterial(draw, color = '#fff8e9') {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 640;
+  const x = c.getContext('2d'); x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); draw(x, c.width, c.height);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 1, side: THREE.DoubleSide });
+}
+
+function openBook() {
+  const g = new THREE.Group();
+  const cover = std('#587e9c'), pages = std('#f5e8cc');
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.07, 0.72), cover); base.position.y = 0.07; g.add(base);
+  for (const side of [-1, 1]) {
+    const page = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.025, 0.65), pages);
+    page.position.set(side * 0.24, 0.12, 0); page.rotation.z = side * -0.025; g.add(page);
+    for (let i = 0; i < 5; i++) {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.006, 0.008), std('#c8bda7'));
+      line.position.set(side * 0.24, 0.14, -0.2 + i * 0.075); g.add(line);
+    }
+  }
+  const stem = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.025, 0.38), std('#65875c'));
+  stem.position.set(0.1, 0.18, 0.01); stem.rotation.y = -0.4; g.add(stem);
+  const petal = std('#fffdf5'), center = std('#f5c64e');
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.018, 0.14), petal);
+    p.position.set(-0.03 + Math.cos(a) * 0.09, 0.19, Math.sin(a) * 0.09); p.rotation.y = -a; g.add(p);
+  }
+  const c = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.09), center); c.position.set(-0.03, 0.205, 0); g.add(c);
+  return { object: g, apply(s) { g.visible = s.visible > 0.001; } };
+}
+
+function note() {
+  const g = new THREE.Group();
+  const paper = canvasMaterial((x) => {
+    x.fillStyle = '#59424a'; x.textAlign = 'center'; x.font = 'bold 70px Georgia';
+    x.fillText('THINGS I’LL REMEMBER', 512, 130); x.font = '60px Georgia';
+    x.fillText('People who say “calm down.”', 512, 245);
+    x.fillText('People who bend book pages.', 512, 335);
+    x.fillText('People who take the last cookie.', 512, 425);
+    x.fillText('…and say “you weren’t eating it.”', 512, 515);
+  });
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 0.92), paper);
+  sheet.rotation.x = -Math.PI / 2; sheet.position.y = 0.035; g.add(sheet);
+  const curl = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.045, 0.94), std('#f5e7c8'));
+  curl.position.set(-0.83, 0.065, 0); g.add(curl);
+  return { object: g, apply(s) { g.visible = s.visible > 0.001; const w = 0.08 + 1.55 * s.unroll; sheet.scale.x = w; curl.position.x = -w * 0.49; } };
+}
+
+export const PROP_TYPES = { lantern, glowing_eyes: glowingEyes, open_book: openBook, note };
 
 export function buildProp(def) {
   const factory = PROP_TYPES[def.type];
   if (!factory) throw new Error(`Unknown prop type: ${def.type}`);
   const p = factory(def);
   p.object.position.set(...def.position);
+  p.origin = p.object.position.clone();
   if (def.rotationY) p.object.rotation.y = def.rotationY;
   return p;
 }

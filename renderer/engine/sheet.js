@@ -3,6 +3,7 @@
 // URL params: lib=<characters.json url>, layout=<JSON {rows:[[{id,state,variant,yaw,label}]]}>, w, h
 import * as THREE from 'three';
 import { buildCharacter } from './character.js';
+import { evalCharacter } from './timeline.js';
 
 async function init() {
   const p = new URLSearchParams(location.search);
@@ -37,7 +38,13 @@ async function init() {
       if (!def) throw new Error(`No character "${slot.id}" in library`);
       const rig = buildCharacter(def, { state: slot.state, variant: slot.variant });
       const x = (ci - (row.length - 1) / 2) * SPACING_X;
-      rig.apply({ pos: [x, y, 0], yaw: slot.yaw || 0, walk: 0, phase: 0, headYaw: 0, talk: 0, react: 0, time: 0.6 });
+      if (slot.tracks) {
+        // Pose sheet: evaluate real animation tracks at slot.time, then re-centre in the slot.
+        const st = evalCharacter([{ action: 'place', at: [0, 0, 0], facing: 0 }, ...slot.tracks], slot.time ?? 1);
+        st.pos = [x + st.pos[0], y + st.pos[1], st.pos[2] * 0.3];
+        st.yaw += slot.yaw || 0;
+        rig.apply(st);
+      } else rig.apply({ pos: [x, y, 0], yaw: slot.yaw || 0, walk: 0, phase: 0, headYaw: 0, talk: 0, react: 0, time: 0.6 });
       scene.add(rig.root);
       slots.push({ label: slot.label || slot.id, x, y });
     });

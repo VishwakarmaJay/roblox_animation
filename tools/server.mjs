@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ALLOWED = ['renderer/', 'episodes/', 'creative/story-bibles/', 'node_modules/three/'];
+const ALLOWED = ['renderer/', 'episodes/', 'creative/story-bibles/', 'assets/audio/dialogue/', 'node_modules/three/'];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 
 export function startServer() {

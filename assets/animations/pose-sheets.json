@@ -1,0 +1,551 @@
+{
+  "library": "creative/story-bibles/ashes-of-dharma/characters.json",
+  "sheets": [
+    {
+      "id": "anim-01-held-poses",
+      "title": "Animation library — held poses",
+      "width": 3400,
+      "height": 2300,
+      "rows": [
+        [
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "sword_ready",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_ready",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "sword_block",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_block",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "sword_raise",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_raise",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "kneel",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "kneel",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "kneel_defeated",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "kneel_defeated",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "meditate",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "meditate",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "sit_ground",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sit_ground",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "sit_chair",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sit_chair",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "crouch",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "crouch",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          }
+        ],
+        [
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "lie_back",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "lie_back",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "point",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "point",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "reach",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "reach",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "mira",
+            "state": "default",
+            "label": "hold_token",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "hold_token",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "mira",
+            "state": "default",
+            "label": "drag_pull",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "drag_pull",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "dragged",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "dragged",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "look_up",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "look_up",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "lift",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "lift",
+                "start": 0
+              }
+            ],
+            "time": 1.2,
+            "yaw": 0.55
+          }
+        ]
+      ]
+    },
+    {
+      "id": "anim-02-action-keys",
+      "title": "Animation library — action key frames + locomotion",
+      "width": 3400,
+      "height": 2300,
+      "rows": [
+        [
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "attack: wind-up",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_attack",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.2,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "attack: strike",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_attack",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.34,
+            "yaw": 0.55
+          },
+          {
+            "id": "dantak",
+            "state": "default",
+            "label": "slam: raise",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_slam",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.3,
+            "yaw": 0.55
+          },
+          {
+            "id": "dantak",
+            "state": "default",
+            "label": "slam: impact",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "sword_slam",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.45,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "thrown: hit",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "thrown",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.12,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "thrown: flight",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "thrown",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.55,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "thrown: landed",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "thrown",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.9,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "fall: buckle",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "fall",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.3,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "get up: push",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "get_up",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.45,
+            "yaw": 0.55
+          }
+        ],
+        [
+          {
+            "id": "dantak",
+            "state": "default",
+            "label": "transform: roar",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "roar_transform",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.6,
+            "yaw": 0.55
+          },
+          {
+            "id": "dantak",
+            "state": "default",
+            "label": "summon: chain",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "summon",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.35,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "stagger",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "hit_stagger",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.1,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "burst release",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "burst_release",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.3,
+            "yaw": 0.55
+          },
+          {
+            "id": "mira",
+            "state": "default",
+            "label": "grab arm",
+            "tracks": [
+              {
+                "action": "clip",
+                "clip": "grab_arm",
+                "start": 0,
+                "hold": true
+              }
+            ],
+            "time": 0.25,
+            "yaw": 0.55
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "run (mid-stride)",
+            "tracks": [
+              {
+                "action": "run",
+                "from": [
+                  0,
+                  0,
+                  -4
+                ],
+                "to": [
+                  0,
+                  0,
+                  4
+                ],
+                "start": 0,
+                "end": 2
+              }
+            ],
+            "time": 0.95,
+            "yaw": 1.2
+          },
+          {
+            "id": "mira",
+            "state": "default",
+            "label": "walk backward",
+            "tracks": [
+              {
+                "action": "walk",
+                "from": [
+                  0,
+                  0,
+                  2
+                ],
+                "to": [
+                  0,
+                  0,
+                  -2
+                ],
+                "start": 0,
+                "end": 3,
+                "backward": true
+              }
+            ],
+            "time": 1.4,
+            "yaw": 1.2
+          },
+          {
+            "id": "ahan",
+            "state": "ep1",
+            "label": "jump (air)",
+            "tracks": [
+              {
+                "action": "jump",
+                "from": [
+                  0,
+                  0,
+                  -1
+                ],
+                "to": [
+                  0,
+                  0,
+                  1
+                ],
+                "start": 0,
+                "end": 0.8,
+                "apex": 0.6
+              }
+            ],
+            "time": 0.4,
+            "yaw": 1.2
+          }
+        ]
+      ]
+    }
+  ]
+}

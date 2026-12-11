@@ -1,0 +1,942 @@
+{
+  "universe": "ashes-of-dharma",
+  "notes": "Location library. Episodes reference a location id; the engine builds it from its preset + variant. Coordinates: metres, +y up, temple at the north (-z) end of the main street.",
+  "locations": [
+    {
+      "id": "vayugram_burning",
+      "name": "Vayugram — burning (Ep 1)",
+      "preset": "vayugram",
+      "variant": "burning",
+      "seed": 11,
+      "episodes": [
+        1
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "vayugram_ruined",
+      "name": "Vayugram — ruined, smouldering (Ep 3)",
+      "preset": "vayugram",
+      "variant": "ruined",
+      "seed": 11,
+      "episodes": [
+        3
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "temple_chamber",
+      "name": "Hidden chamber beneath the temple (Ep 2)",
+      "preset": "temple_chamber",
+      "seed": 21,
+      "episodes": [
+        2
+      ],
+      "status": "approved",
+      "states": {
+        "doorOpen": "0..1 sliding stone door",
+        "mural": "'veins' (S2) | 'revealed' (S4)",
+        "channels": "golden channel glow, 0..3",
+        "slotGlow": "token slot glow, 0..3"
+      }
+    },
+    {
+      "id": "escape_passage",
+      "name": "Underground escape passage (Eps 3–4)",
+      "preset": "escape_passage",
+      "seed": 31,
+      "episodes": [
+        3,
+        4
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "forgotten_shrine",
+      "name": "Forgotten shrine (Ep 4)",
+      "preset": "forgotten_shrine",
+      "seed": 41,
+      "episodes": [
+        4
+      ],
+      "status": "approved",
+      "states": {
+        "roots": "0..1 corruption roots growth"
+      }
+    },
+    {
+      "id": "vardhan_fortress",
+      "name": "Vardhan Fortress courtyard + throne (Ep 5)",
+      "preset": "vardhan",
+      "seed": 51,
+      "episodes": [
+        5
+      ],
+      "status": "approved",
+      "states": {
+        "doorOpen": "0..1 sealed door",
+        "sealGlow": "copper seal glow",
+        "lightning": "0..1 flash"
+      }
+    },
+    {
+      "id": "prophecy_chamber",
+      "name": "Prophecy chamber behind the throne (Ep 5)",
+      "preset": "vardhan",
+      "seed": 51,
+      "episodes": [
+        5
+      ],
+      "status": "approved",
+      "notes": "Same map as vardhan_fortress; the chamber is reached through the sealed door."
+    },
+    {
+      "id": "the_deep",
+      "name": "The deep — darkness beneath the fortress (Ep 5)",
+      "preset": "the_deep",
+      "seed": 61,
+      "episodes": [
+        5
+      ],
+      "status": "approved",
+      "states": {
+        "eyeOpen": "0..1 lids"
+      }
+    }
+  ],
+  "layout": {
+    "description": "One connected map: the main street runs north from the south gate (z=+34) through the village square (z≈4) and the temple plaza (z≈-17) up the temple steps (z -20.4 to -24) to the sandstone temple (centre z=-30). The bell hangs in a stone arch at the top-left of the steps.",
+    "anchors": [
+      "street_south",
+      "square_center",
+      "beam_house_front",
+      "stone_wall",
+      "stone_wall_hide",
+      "prisoner_cart",
+      "well",
+      "plaza_center",
+      "temple_steps_base",
+      "temple_steps_top",
+      "temple_door",
+      "bell",
+      "temple_tunnel_exit"
+    ]
+  },
+  "sheets": [
+    {
+      "id": "01-vayugram-burning",
+      "title": "Vayugram — burning (Episode 1)",
+      "location": "vayugram_burning",
+      "time": 2,
+      "overview": {
+        "label": "Layout overview",
+        "w": 2160,
+        "h": 900,
+        "fov": 38,
+        "pos": [
+          34,
+          30,
+          34
+        ],
+        "look": [
+          0,
+          0,
+          -4
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep1 S1 aerial establishing",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            26,
+            44
+          ],
+          "look": [
+            0,
+            2,
+            -6
+          ]
+        },
+        {
+          "label": "Street toward temple",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            1.2,
+            1.7,
+            16
+          ],
+          "look": [
+            0,
+            3.2,
+            -24
+          ]
+        },
+        {
+          "label": "Square + burning house",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -3.5,
+            1.8,
+            -1
+          ],
+          "look": [
+            6,
+            2.2,
+            10
+          ]
+        },
+        {
+          "label": "Temple steps + bell (low)",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -1.5,
+            0.6,
+            -15
+          ],
+          "look": [
+            -2.5,
+            5.5,
+            -26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-vayugram-ruined",
+      "title": "Vayugram — ruined (Episode 3)",
+      "location": "vayugram_ruined",
+      "time": 2,
+      "overview": {
+        "label": "Layout overview",
+        "w": 2160,
+        "h": 900,
+        "fov": 38,
+        "pos": [
+          34,
+          30,
+          34
+        ],
+        "look": [
+          0,
+          0,
+          -4
+        ]
+      },
+      "views": [
+        {
+          "label": "Courtyard from the wall",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -8.2,
+            1.7,
+            6.5
+          ],
+          "look": [
+            3,
+            1,
+            2.5
+          ]
+        },
+        {
+          "label": "Prisoner cart",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            7.8,
+            1.7,
+            5.2
+          ],
+          "look": [
+            3,
+            1.1,
+            3
+          ]
+        },
+        {
+          "label": "Tunnel exit at temple base",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            14.5,
+            1.8,
+            -23.5
+          ],
+          "look": [
+            7.2,
+            0.9,
+            -31.5
+          ]
+        },
+        {
+          "label": "Street toward temple",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            1.2,
+            1.7,
+            16
+          ],
+          "look": [
+            0,
+            3.2,
+            -24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-temple-chamber",
+      "title": "Temple chamber (Episode 2)",
+      "location": "temple_chamber",
+      "time": 1.5,
+      "params": {
+        "doorOpen": 0.7,
+        "mural": "veins",
+        "slotGlow": 1.5
+      },
+      "overview": {
+        "label": "Hall overview",
+        "w": 2160,
+        "h": 900,
+        "fov": 70,
+        "pos": [
+          -2.2,
+          5,
+          10.2
+        ],
+        "look": [
+          0,
+          2,
+          -8
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep2 S1 token slot + door",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            1.5,
+            1.9,
+            16.4
+          ],
+          "look": [
+            1.6,
+            1.3,
+            11.5
+          ]
+        },
+        {
+          "label": "Ep2 S1 chamber reveal",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            1.7,
+            9.5
+          ],
+          "look": [
+            0,
+            2.8,
+            -8
+          ]
+        },
+        {
+          "label": "Ep2 S3 crystal (low)",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            2.4,
+            0.8,
+            1.8
+          ],
+          "look": [
+            0,
+            3.6,
+            -4
+          ]
+        },
+        {
+          "label": "Ep2 S2 mural",
+          "w": 540,
+          "h": 960,
+          "fov": 55,
+          "pos": [
+            0,
+            2.8,
+            -6.6
+          ],
+          "look": [
+            0,
+            3.6,
+            -11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-temple-chamber-revealed",
+      "title": "Temple chamber — mural revealed, door sealed (Ep2 S4–S5)",
+      "location": "temple_chamber",
+      "time": 1.5,
+      "params": {
+        "doorOpen": 0,
+        "mural": "revealed",
+        "channels": 2.2
+      },
+      "overview": {
+        "label": "Mural revealed + harvest channels lit",
+        "w": 2160,
+        "h": 900,
+        "fov": 62,
+        "pos": [
+          0,
+          4.2,
+          2
+        ],
+        "look": [
+          0,
+          3.2,
+          -11
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep2 S4 fortress symbol",
+          "w": 540,
+          "h": 960,
+          "fov": 45,
+          "pos": [
+            0,
+            2.6,
+            -7.6
+          ],
+          "look": [
+            0,
+            2.2,
+            -11
+          ]
+        },
+        {
+          "label": "Ep2 S5 door from inside",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -1.5,
+            1.6,
+            2
+          ],
+          "look": [
+            0,
+            2.4,
+            11
+          ]
+        },
+        {
+          "label": "Channels to crystal",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            3,
+            1.4,
+            2.6
+          ],
+          "look": [
+            0,
+            0.4,
+            -4
+          ]
+        },
+        {
+          "label": "Pillar aisle",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -3,
+            1.7,
+            10
+          ],
+          "look": [
+            -3,
+            2.4,
+            -8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05-escape-passage",
+      "title": "Escape passage (Episodes 3–4)",
+      "location": "escape_passage",
+      "time": 1,
+      "overview": {
+        "label": "Down the tunnel toward the courtyard",
+        "w": 2160,
+        "h": 900,
+        "fov": 55,
+        "pos": [
+          0,
+          2.2,
+          -27
+        ],
+        "look": [
+          0,
+          1.5,
+          4
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep3 S4 dragged inside",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0.5,
+            1.4,
+            -5.5
+          ],
+          "look": [
+            0,
+            1.5,
+            2
+          ]
+        },
+        {
+          "label": "Into the dark",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            1.6,
+            -1
+          ],
+          "look": [
+            0,
+            1.5,
+            -20
+          ]
+        },
+        {
+          "label": "Torch sconce",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            1,
+            1.5,
+            -7
+          ],
+          "look": [
+            -1.3,
+            1.8,
+            -12
+          ]
+        },
+        {
+          "label": "Shrine glow at the end",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0.3,
+            1.5,
+            -20
+          ],
+          "look": [
+            0,
+            1.5,
+            -30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06-forgotten-shrine",
+      "title": "Forgotten shrine (Episode 4) — roots shown grown",
+      "location": "forgotten_shrine",
+      "time": 1,
+      "params": {
+        "roots": 0.8
+      },
+      "overview": {
+        "label": "Shrine overview",
+        "w": 2160,
+        "h": 900,
+        "fov": 72,
+        "pos": [
+          4.6,
+          5.4,
+          5.2
+        ],
+        "look": [
+          -0.5,
+          1,
+          -2.5
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep4 S4 meditation platform",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            1.6,
+            5.5
+          ],
+          "look": [
+            0,
+            1.2,
+            0
+          ]
+        },
+        {
+          "label": "Ep4 S1 against the wall",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -4.4,
+            1.1,
+            1.8
+          ],
+          "look": [
+            -7.6,
+            0.9,
+            0
+          ]
+        },
+        {
+          "label": "Broken altar + wheel",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            1.8,
+            1
+          ],
+          "look": [
+            0,
+            3.2,
+            -8.3
+          ]
+        },
+        {
+          "label": "Ep4 S3 roots",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            3,
+            1,
+            4
+          ],
+          "look": [
+            -1,
+            1.2,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07-vardhan-fortress",
+      "title": "Vardhan Fortress (Episode 5)",
+      "location": "vardhan_fortress",
+      "time": 2,
+      "params": {
+        "lightning": 0
+      },
+      "overview": {
+        "label": "Fortress overview",
+        "w": 2160,
+        "h": 900,
+        "fov": 45,
+        "pos": [
+          32,
+          30,
+          36
+        ],
+        "look": [
+          0,
+          0,
+          -6
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep5 S1 establishing (through gate)",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            5,
+            40
+          ],
+          "look": [
+            0,
+            6,
+            -10
+          ]
+        },
+        {
+          "label": "Ep5 S1 toward Dantak + dais",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            1.6,
+            7
+          ],
+          "look": [
+            0,
+            3,
+            -15
+          ]
+        },
+        {
+          "label": "Ep5 S2 low angle",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            2.2,
+            1,
+            -7.6
+          ],
+          "look": [
+            0,
+            5.5,
+            -19.2
+          ]
+        },
+        {
+          "label": "Courtyard side",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            -12,
+            1.8,
+            12
+          ],
+          "look": [
+            4,
+            2,
+            -4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08-prophecy-chamber",
+      "title": "Prophecy chamber (Episode 5) — door open, seal glowing",
+      "location": "prophecy_chamber",
+      "time": 2,
+      "params": {
+        "doorOpen": 1,
+        "sealGlow": 1
+      },
+      "overview": {
+        "label": "Chamber + prophecy mural",
+        "w": 2160,
+        "h": 900,
+        "fov": 62,
+        "pos": [
+          -3.6,
+          5.4,
+          -27.4
+        ],
+        "look": [
+          0.5,
+          6.4,
+          -37.4
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep5 S4 throne + sealed door",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            5.4,
+            4.4,
+            -13.8
+          ],
+          "look": [
+            0,
+            5.2,
+            -23.4
+          ]
+        },
+        {
+          "label": "Ep5 S5 mural",
+          "w": 540,
+          "h": 960,
+          "fov": 55,
+          "pos": [
+            0,
+            5.2,
+            -31
+          ],
+          "look": [
+            0,
+            6.6,
+            -37.7
+          ]
+        },
+        {
+          "label": "Through the open door",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            1.8,
+            4.3,
+            -21.6
+          ],
+          "look": [
+            0,
+            5.4,
+            -37
+          ]
+        },
+        {
+          "label": "Ep5 S4 king silhouette spot",
+          "w": 540,
+          "h": 960,
+          "fov": 40,
+          "pos": [
+            0,
+            3.6,
+            -11
+          ],
+          "look": [
+            0,
+            4.6,
+            -19.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09-the-deep",
+      "title": "The deep (Episode 5) — eye mostly open",
+      "location": "the_deep",
+      "time": 1,
+      "params": {
+        "eyeOpen": 0.85
+      },
+      "overview": {
+        "label": "The deep",
+        "w": 2160,
+        "h": 900,
+        "fov": 50,
+        "pos": [
+          0,
+          9,
+          6
+        ],
+        "look": [
+          0,
+          9,
+          -40
+        ]
+      },
+      "views": [
+        {
+          "label": "Ep5 S5 the eye",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            0,
+            9,
+            -8
+          ],
+          "look": [
+            0,
+            9,
+            -40
+          ]
+        },
+        {
+          "label": "Low, looking up",
+          "w": 540,
+          "h": 960,
+          "fov": 50,
+          "pos": [
+            3,
+            0.5,
+            -15
+          ],
+          "look": [
+            0,
+            9,
+            -40
+          ]
+        },
+        {
+          "label": "Iris close-up",
+          "w": 540,
+          "h": 960,
+          "fov": 45,
+          "pos": [
+            1.2,
+            9.4,
+            -26
+          ],
+          "look": [
+            0,
+            9,
+            -40
+          ]
+        },
+        {
+          "label": "Darkness wide",
+          "w": 540,
+          "h": 960,
+          "fov": 55,
+          "pos": [
+            -8,
+            3,
+            2
+          ],
+          "look": [
+            0,
+            8,
+            -40
+          ]
+        }
+      ]
+    }
+  ]
+}

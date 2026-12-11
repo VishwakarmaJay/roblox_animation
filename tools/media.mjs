@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { footstepTimes } from '../renderer/engine/timeline.js';
 import { shotOffsets } from './spec.mjs';
 
@@ -57,45 +58,111 @@ const CUE_SOURCES = {
   drone: (dur) => `aevalsrc='0.3*sin(2*PI*55*t)*(0.6+0.4*sin(2*PI*0.5*t))+0.14*sin(2*PI*82.4*t+2*sin(2*PI*0.3*t))+0.09*sin(2*PI*116.5*t)':d=${dur}:s=48000,afade=t=in:d=1.2`,
 };
 
-// Build the full episode soundtrack -> work/audio.wav. Returns a cue list for the report.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// Build the full episode soundtrack -> work/audio.wav on three buses (sfx, dialogue, music).
+// Music is side-chain ducked under dialogue. Returns a cue list for the report.
 export async function buildSoundtrack(ep, workDir, total) {
   const offsets = shotOffsets(ep);
-  const inputs = []; // {src, file?, delay, volume, label}
+  const inputs = []; // { src | file, loop?, delay, volume, label, bus, pre (extra filter chain) }
   const cues = [];
-  for (const a of ep.audio) {
+  const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/catalogue.json'), 'utf8'));
+  for (const a0 of ep.audio) {
+    let a = a0;
     const base = a.shot ? offsets[a.shot] : 0;
     if (a.type === 'footsteps') {
       const shot = ep.shots.find((s) => s.id === a.shot);
       const times = footstepTimes(shot.characters[a.character], ep.fps);
-      times.forEach((t, i) => inputs.push({ src: CUE_SOURCES.footstep(), delay: base + t, volume: a.volume * (i % 2 ? 0.8 : 1), label: 'footstep' }));
-      cues.push({ cue: a.cue, count: times.length, at: times.map((t) => +(base + t).toFixed(2)) });
+      const steps = a.surface ? catalogue.sfx[`footsteps_${a.surface}`]?.files : null;
+      if (a.surface && !steps) throw new Error(`audio cue ${a.cue}: unknown footstep surface "${a.surface}"`);
+      times.forEach((t, i) => inputs.push(steps
+        ? { file: path.join(ROOT, steps[i % steps.length]), delay: base + t, volume: a.volume * (i % 2 ? 0.85 : 1), label: 'footstep', bus: 'sfx' }
+        : { src: CUE_SOURCES.footstep(), delay: base + t, volume: a.volume * (i % 2 ? 0.8 : 1), label: 'footstep', bus: 'sfx' }));
+      cues.push({ cue: a.cue, count: times.length, surface: a.surface, at: times.map((t) => +(base + t).toFixed(2)) });
       continue;
+    }
+    if (a.type === 'sfx') {
+      // Catalogue sound by purpose: variant picks among recordings; an optional synth layer is mixed under it.
+      const entry = catalogue.sfx[a.sfx];
+      if (!entry) throw new Error(`audio cue ${a.cue}: unknown sfx "${a.sfx}"`);
+      const file = entry.files[(a.variant ?? 0) % entry.files.length];
+      const layer = a.layer === false ? null : entry.layer;
+      inputs.push({ file: path.join(ROOT, file), delay: base + (a.start ?? 0), volume: a.volume ?? 1, label: a.cue, bus: 'sfx' });
+      if (layer) inputs.push({ file: path.join(ROOT, layer), delay: base + (a.start ?? 0), volume: (a.volume ?? 1) * (a.layerVolume ?? 0.5), label: `${a.cue}_layer`, bus: 'sfx' });
+      cues.push({ cue: a.cue, sfx: a.sfx, file, layer, at: +(base + (a.start ?? 0)).toFixed(2) });
+      continue;
+    }
+    if (a.type === 'music' && a.track) {
+      const m = catalogue.music[a.track];
+      if (!m) throw new Error(`audio cue ${a.cue}: unknown music track "${a.track}"`);
+      a = { ...a, file: m.file, credit: m.credit };
     }
     const start = a.start ?? 0;
     const dur = a.end !== undefined ? +(a.end - start).toFixed(3) : undefined;
-    inputs.push({ src: CUE_SOURCES[a.type](dur), delay: base + start, volume: a.volume, label: a.cue });
+    if (a.type === 'sample' || a.type === 'music') {
+      // { file (repo-relative), start, end?|duration?, loop?, rate? (pitch/speed), fadeIn?, fadeOut?, volume }
+      const file = path.join(ROOT, a.file);
+      if (!fs.existsSync(file)) throw new Error(`audio cue ${a.cue}: missing file ${a.file}`);
+      const d = dur ?? a.duration;
+      const pre = [
+        a.rate ? `asetrate=48000*${a.rate},aresample=48000` : null,
+        a.offset ? `atrim=start=${a.offset},asetpts=PTS-STARTPTS` : null,
+        d ? `atrim=0:${d}` : null,
+        `afade=t=in:d=${a.fadeIn ?? (a.type === 'music' ? 1.0 : 0.005)}`,
+        d ? `afade=t=out:st=${Math.max(0, d - (a.fadeOut ?? (a.type === 'music' ? 1.5 : 0.05)))}:d=${a.fadeOut ?? (a.type === 'music' ? 1.5 : 0.05)}` : null,
+      ].filter(Boolean).join(',');
+      inputs.push({ file, loop: !!a.loop, delay: base + start, volume: a.volume ?? 1, label: a.cue, bus: a.type === 'music' ? 'music' : 'sfx', pre });
+      cues.push({ cue: a.cue, file: a.file, at: +(base + start).toFixed(2), dur: d, credit: a.credit });
+      continue;
+    }
+    inputs.push({ src: CUE_SOURCES[a.type](dur), delay: base + start, volume: a.volume, label: a.cue, bus: 'sfx' });
     cues.push({ cue: a.cue, at: +(base + start).toFixed(2), dur });
   }
   for (const [i, d] of ep.dialogue.entries()) {
-    const char = ep.characters.find((c) => c.id === d.character);
-    const wav = path.join(workDir, `dialogue_${i}.wav`);
-    await synthSpeech(d.text, char.voice, wav);
-    const p = await probe(wav);
-    const spoken = Number(p.format.duration);
+    let wav = d.file ? path.join(ROOT, d.file) : null;
+    if (!wav) { // legacy: synthesise with Windows SAPI (POC only)
+      if (ep.voiceMode === 'human-recordings') {
+        cues.push({ cue: d.line || `dialogue_${i}`, character: d.character,
+          at: +(offsets[d.shot] + d.start).toFixed(2), recordingRequired: true });
+        continue;
+      }
+      const char = ep.characters.find((c) => c.id === d.character);
+      wav = path.join(workDir, `dialogue_${i}.wav`);
+      await synthSpeech(d.text, char.voice, wav);
+    }
+    const spoken = Number((await probe(wav)).format.duration);
     const window = d.end - d.start;
-    inputs.push({ file: wav, delay: offsets[d.shot] + d.start, volume: 1.6, label: `dialogue_${i}` });
-    cues.push({ cue: `dialogue_${i}`, at: +(offsets[d.shot] + d.start).toFixed(2), dur: +spoken.toFixed(2), lipSyncWindow: window,
-      warning: spoken > window + 0.35 ? `speech ${spoken.toFixed(2)}s longer than talk window ${window.toFixed(2)}s` : undefined });
+    const speaker = ep.characters.find((c) => c.id === d.character);
+    const rate = speaker?.audioRate;
+    const pre = rate && rate !== 1 ? `asetrate=48000*${rate},aresample=48000,atempo=${(1 / rate).toFixed(5)}` : undefined;
+    inputs.push({ file: wav, pre, delay: offsets[d.shot] + d.start, volume: d.volume ?? (d.file ? 1.0 : 1.6), label: d.line || `dialogue_${i}`, bus: 'dialogue' });
+    cues.push({ cue: d.line || `dialogue_${i}`, character: d.character, at: +(offsets[d.shot] + d.start).toFixed(2), dur: +spoken.toFixed(2), lipSyncWindow: +window.toFixed(2),
+      warning: !d.file && spoken > window + 0.35 ? `speech ${spoken.toFixed(2)}s longer than talk window ${window.toFixed(2)}s` : undefined });
   }
 
   const args = ['-y', '-hide_banner'];
-  for (const inp of inputs) inp.file ? args.push('-i', inp.file) : args.push('-f', 'lavfi', '-i', inp.src);
+  for (const inp of inputs) {
+    if (inp.file) { if (inp.loop) args.push('-stream_loop', '-1'); args.push('-i', inp.file); }
+    else args.push('-f', 'lavfi', '-i', inp.src);
+  }
   const chains = inputs.map((inp, i) =>
-    `[${i}:a]aformat=sample_rates=48000:channel_layouts=mono,volume=${inp.volume.toFixed(3)},adelay=${Math.round(inp.delay * 1000)}:all=1,apad[a${i}]`);
-  const mix = `${inputs.map((_, i) => `[a${i}]`).join('')}amix=inputs=${inputs.length}:normalize=0:duration=longest,` +
-    `atrim=0:${total},afade=t=in:d=0.3,afade=t=out:st=${total - 0.6}:d=0.6,alimiter=limit=0.89,aformat=channel_layouts=stereo[out]`;
+    `[${i}:a]aformat=sample_rates=48000:channel_layouts=mono${inp.pre ? ',' + inp.pre : ''},${inp.loop ? `atrim=0:${total},` : ''}volume=${inp.volume.toFixed(3)},adelay=${Math.round(inp.delay * 1000)}:all=1,apad=whole_dur=${total}[a${i}]`);
+  const bus = (name) => inputs.map((inp, i) => (inp.bus === name ? `[a${i}]` : '')).join('');
+  const graph = [...chains];
+  const parts = [];
+  for (const name of ['sfx', 'dialogue', 'music']) {
+    const ins = bus(name), n = (ins.match(/\[/g) || []).length;
+    if (!n) continue;
+    graph.push(`${ins}amix=inputs=${n}:normalize=0:duration=longest[${name}]`); parts.push(name);
+  }
+  if (parts.includes('music') && parts.includes('dialogue')) {
+    graph.push('[dialogue]asplit=2[dlg][key]', '[music][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[musicd]');
+  }
+  const final = parts.map((p) => (p === 'dialogue' && parts.includes('music') ? '[dlg]' : p === 'music' && parts.includes('dialogue') ? '[musicd]' : `[${p}]`));
+  graph.push(`${final.join('')}amix=inputs=${final.length}:normalize=0:duration=longest,` +
+    `atrim=0:${total},afade=t=in:d=0.3,afade=t=out:st=${total - 0.6}:d=0.6,alimiter=limit=0.89,aformat=channel_layouts=stereo[out]`);
   const graphFile = path.join(workDir, 'audio_graph.txt');
-  fs.writeFileSync(graphFile, [...chains, mix].join(';\n'));
+  fs.writeFileSync(graphFile, graph.join(';\n'));
   const out = path.join(workDir, 'audio.wav');
   await run(FFMPEG, [...args, '-filter_complex_script', graphFile, '-map', '[out]', '-ar', '48000', '-t', String(total), out]);
   return { file: out, cues };

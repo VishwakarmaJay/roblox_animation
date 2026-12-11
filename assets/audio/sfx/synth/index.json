@@ -1,0 +1,152 @@
+{
+  "temple_bell": {
+    "file": "assets/audio/sfx/synth/temple_bell.wav",
+    "seconds": 7,
+    "desc": "Deep bronze temple bell strike with long inharmonic decay",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "bell_distant": {
+    "file": "assets/audio/sfx/synth/bell_distant.wav",
+    "seconds": 6,
+    "desc": "Same bell, far away (Ep 4 echo)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "heartbeat": {
+    "file": "assets/audio/sfx/synth/heartbeat.wav",
+    "seconds": 1,
+    "desc": "One heartbeat (lub-dub)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "rumble_low": {
+    "file": "assets/audio/sfx/synth/rumble_low.wav",
+    "seconds": 5,
+    "desc": "Deep earth/stone rumble",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "wind_strong": {
+    "file": "assets/audio/sfx/synth/wind_strong.wav",
+    "seconds": 10,
+    "desc": "Strong gusting wind (loopable bed)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "fire_crackle": {
+    "file": "assets/audio/sfx/synth/fire_crackle.wav",
+    "seconds": 8,
+    "desc": "Burning wood: low roar + crackles (loopable bed)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "whoosh": {
+    "file": "assets/audio/sfx/synth/whoosh.wav",
+    "seconds": 0.9,
+    "desc": "Fast air whoosh (swings, throws)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "impact_boom": {
+    "file": "assets/audio/sfx/synth/impact_boom.wav",
+    "seconds": 2.5,
+    "desc": "Heavy body/stone impact with low boom",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "body_thud": {
+    "file": "assets/audio/sfx/synth/body_thud.wav",
+    "seconds": 0.6,
+    "desc": "Body hitting ground",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "sword_clash": {
+    "file": "assets/audio/sfx/synth/sword_clash.wav",
+    "seconds": 1.2,
+    "desc": "Steel-on-steel clash with metallic ring",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "sword_swing": {
+    "file": "assets/audio/sfx/synth/sword_swing.wav",
+    "seconds": 0.5,
+    "desc": "Blade swish",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "chain_rattle": {
+    "file": "assets/audio/sfx/synth/chain_rattle.wav",
+    "seconds": 1.4,
+    "desc": "Iron chain lash and rattle",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "chain_crash": {
+    "file": "assets/audio/sfx/synth/chain_crash.wav",
+    "seconds": 2,
+    "desc": "Massive chain slamming a door",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "stone_grind": {
+    "file": "assets/audio/sfx/synth/stone_grind.wav",
+    "seconds": 3,
+    "desc": "Heavy stone door grinding open",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "mechanism_click": {
+    "file": "assets/audio/sfx/synth/mechanism_click.wav",
+    "seconds": 0.8,
+    "desc": "Metallic latch / token mechanism",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "magic_hum": {
+    "file": "assets/audio/sfx/synth/magic_hum.wav",
+    "seconds": 6,
+    "desc": "Golden energy hum (loopable)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "crystal_pulse": {
+    "file": "assets/audio/sfx/synth/crystal_pulse.wav",
+    "seconds": 2,
+    "desc": "Black crystal pulse: sub thump + glassy shimmer",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "whispers": {
+    "file": "assets/audio/sfx/synth/whispers.wav",
+    "seconds": 6,
+    "desc": "Eerie whispering texture (no words)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "drum_hit": {
+    "file": "assets/audio/sfx/synth/drum_hit.wav",
+    "seconds": 3,
+    "desc": "Cinematic deep drum hit",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "thunder": {
+    "file": "assets/audio/sfx/synth/thunder.wav",
+    "seconds": 6,
+    "desc": "Thunder crack and long rumble",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "flame_burst": {
+    "file": "assets/audio/sfx/synth/flame_burst.wav",
+    "seconds": 2.5,
+    "desc": "Divine fire wave: whoosh into roaring flame",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "roar": {
+    "file": "assets/audio/sfx/synth/roar.wav",
+    "seconds": 2.4,
+    "desc": "Monstrous growl/roar (Dantak transformation), synthetic",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "armour_crack": {
+    "file": "assets/audio/sfx/synth/armour_crack.wav",
+    "seconds": 1.2,
+    "desc": "Armour plates cracking/spiking",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "sub_drop": {
+    "file": "assets/audio/sfx/synth/sub_drop.wav",
+    "seconds": 3,
+    "desc": "Ominous sub-bass drop (reveals, cliffhangers)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  },
+  "ember_fizz": {
+    "file": "assets/audio/sfx/synth/ember_fizz.wav",
+    "seconds": 3,
+    "desc": "Soft ember fizz / sparks (loopable)",
+    "licence": "own (synthesised in tools/sfx-synth.mjs)"
+  }
+}

@@ -5,10 +5,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { evalCharacter, evalProp, sampleCamera } from './timeline.js';
+import { evalCharacter, evalProp, sampleCamera, sampleObjectKeys } from './timeline.js';
 import { buildCharacter } from './character.js';
 import { buildEnvironment } from './environment.js';
 import { buildProp } from './props.js';
+import { createEffect } from './effects.js';
 
 async function init() {
   const params = new URLSearchParams(location.search);
@@ -29,17 +30,45 @@ async function init() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const env = buildEnvironment(scene, episode.environment, profile);
+  const libCache = {};
+  const library = async (universe, file) => {
+    const key = `${universe}/${file}`;
+    if (!libCache[key]) libCache[key] = await (await fetch(`/creative/story-bibles/${universe}/${file}`)).json();
+    return libCache[key];
+  };
 
+  // Environment: inline preset, or a named location from a universe library; shot-level overrides win.
+  // Merge the shot override FIRST, so a shot can switch to a different location entirely.
+  let envDef = { ...episode.environment, ...(shot.environment || {}) };
+  if (envDef.location) {
+    const locs = await library(envDef.library, 'locations.json');
+    const loc = locs.locations.find((l) => l.id === envDef.location);
+    if (!loc) throw new Error(`Unknown location ${envDef.location}`);
+    const { preset, variant, seed, ...rest } = { ...episode.environment, ...(shot.environment || {}) };
+    envDef = { ...loc, ...rest, ...(preset ? { preset } : {}), ...(variant ? { variant } : {}), ...(seed !== undefined ? { seed } : {}) };
+  }
+  const env = buildEnvironment(scene, envDef, profile);
+
+  // Characters: inline definition, or a locked design from a universe library (+ story state).
   const characters = {};
   for (const def of episode.characters) {
-    const rig = buildCharacter(def); scene.add(rig.root); characters[def.id] = rig;
+    let full = def;
+    if (def.library) {
+      const lib = await library(def.library, 'characters.json');
+      const base = lib.characters.find((c) => c.id === (def.character || def.id));
+      if (!base) throw new Error(`Unknown library character ${def.character || def.id}`);
+      full = { ...base, id: def.id };
+    }
+    const state = shot.characterStates?.[def.id] ?? def.state;
+    const rig = buildCharacter(full, { state, variant: def.variant });
+    scene.add(rig.root); characters[def.id] = rig;
     if (!shot.characters?.[def.id]) rig.root.visible = false;
   }
   const props = {};
   for (const def of episode.props) { const p = buildProp(def); scene.add(p.object); props[def.id] = p; }
+  const effects = (shot.effects || []).map((spec) => createEffect(spec, { scene, characters, env }));
 
-  const camera = new THREE.PerspectiveCamera(shot.camera.fov, width / height, 0.1, 300);
+  const camera = new THREE.PerspectiveCamera(shot.camera.fov, width / height, 0.1, 400);
 
   // Bloom renders into float targets; MSAA on the composer keeps edges smooth.
   const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
@@ -52,6 +81,24 @@ async function init() {
   const fps = episode.fps;
   const frameCount = Math.round(shot.duration * fps);
 
+  // Dialogue-driven lip sync: every line placed in this shot animates its speaker's mouth from the
+  // recorded loudness envelope, so episodes never hand-author talk tracks.
+  if (episode.voiceLines) {
+    const man = await (await fetch(`/assets/audio/dialogue/${episode.voiceLines}/manifest.json`)).json();
+    for (const d of episode.dialogue || []) {
+      if (d.shot !== shot.id || !d.line) continue;
+      const L = man.lines[d.line];
+      if (!L) throw new Error(`Unknown voice line ${d.line}`);
+      (shot.characters[d.character] ||= []).push({ action: 'talk', start: d.start, env: L.env, fps: L.fps });
+    }
+  } else {
+    // Plain episode dialogue still drives a procedural mouth and small speaking motion.
+    for (const d of episode.dialogue || []) {
+      if (d.shot !== shot.id || d.offscreen) continue;
+      (shot.characters[d.character] ||= []).push({ action: 'talk', start: d.start, end: d.end });
+    }
+  }
+
   function renderFrame(i) {
     const t = i / fps;
     env.update(t);
@@ -59,7 +106,21 @@ async function init() {
       const tracks = shot.characters?.[id];
       if (tracks) rig.apply(evalCharacter(tracks, t));
     }
-    for (const [id, p] of Object.entries(props)) p.apply(evalProp(shot.props?.[id], t));
+    for (const [id, p] of Object.entries(props)) {
+      const state = evalProp(shot.props?.[id], t);
+      p.apply(state);
+      if (p.origin) p.object.position.y = p.origin.y + state.offsetY;
+    }
+    for (const fx of effects) fx.update(t);
+    // Animated set objects exposed by the location (e.g. the falling beam, the bell pivot):
+    // shot.objects = { name: [{ t, pos?: [x,y,z], rot?: [x,y,z] }] }, eased between keys.
+    for (const [name, keys] of Object.entries(shot.objects || {})) {
+      const obj = env.objects?.[name];
+      if (!obj) throw new Error(`Location has no animatable object "${name}"`);
+      const k = sampleObjectKeys(keys, t);
+      if (k.pos) obj.position.set(...k.pos);
+      if (k.rot) obj.rotation.set(...k.rot);
+    }
     const cam = sampleCamera(shot.camera, t);
     camera.fov = cam.fov; camera.updateProjectionMatrix();
     camera.position.set(...cam.pos); camera.lookAt(...cam.look);

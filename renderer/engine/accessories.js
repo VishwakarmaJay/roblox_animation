@@ -21,6 +21,67 @@ function hairBase(r, { back = 0.42, fringe = 'side' } = {}) {
 export const ACCESSORIES = {
   hair_short: (r) => hairBase(r),
 
+  pink_ribbon: (r) => {
+    const { D, head } = r;
+    const ribbon = std('#ff5ca8', { roughness: 0.48 });
+    const knot = block(0.16, 0.14, 0.12, ribbon, 0.04); knot.position.set(0.24, D.head + 0.08, -0.02); head.add(knot);
+    for (const s of [-1, 1]) {
+      const loop = block(0.18, 0.13, 0.07, ribbon, 0.05);
+      loop.position.set(0.24 + s * 0.14, D.head + 0.1, -0.015); loop.rotation.z = s * 0.42; head.add(loop);
+    }
+    const tail = block(0.11, 0.24, 0.06, ribbon, 0.02); tail.position.set(0.26, D.head - 0.06, -0.005); tail.rotation.z = -0.18; head.add(tail);
+  },
+
+  hair_face_frame: (r) => {
+    const { D, C, M, head } = r;
+    for (const s of [-1, 1]) {
+      const strand = block(0.085, 0.32, 0.11, M(C.hair), 0.04);
+      strand.position.set(s * 0.31, 0.08, D.head / 2 + 0.015); strand.rotation.z = -s * 0.1; head.add(strand);
+    }
+  },
+
+  aesthetic_cardigan: (r) => {
+    const { D, C, M, body, shoulderY } = r;
+    const cream = std('#f2eadb');
+    for (const s of [-1, 1]) {
+      const collar = block(0.18, 0.12, 0.07, cream, 0.025);
+      collar.position.set(s * 0.11, shoulderY - 0.05, D.torsoD / 2 + 0.035); collar.rotation.z = s * 0.3; body.add(collar);
+    }
+    for (let i = 0; i < 3; i++) {
+      const button = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), std('#f1cf6c'));
+      button.position.set(0.03, r.hipY + D.torsoH * 0.68 - i * 0.16, D.torsoD / 2 + 0.038); body.add(button);
+    }
+    const flower = new THREE.Group();
+    const petalMat = std('#fff7df'), centerMat = std('#efc34c');
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      const petal = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.035), petalMat);
+      petal.position.set(Math.cos(a) * 0.07, Math.sin(a) * 0.07, 0); petal.rotation.z = a; flower.add(petal);
+    }
+    const center = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), centerMat); flower.add(center);
+    flower.position.set(-D.torsoW * 0.28, r.hipY + D.torsoH * 0.7, D.torsoD / 2 + 0.075); body.add(flower);
+  },
+
+  soft_smile: (r) => {
+    const { D, head, faceZ } = r;
+    r.mouth.visible = false;
+    const blush = std('#e58f9c', { transparent: true, opacity: 0.62, roughness: 1 });
+    for (const s of [-1, 1]) {
+      const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.055, 0.018), blush);
+      cheek.position.set(s * 0.21, D.head * 0.34, faceZ + 0.018); head.add(cheek);
+    }
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.105, D.head * 0.27, faceZ + 0.022),
+      new THREE.Vector3(-0.05, D.head * 0.22, faceZ + 0.025),
+      new THREE.Vector3(0, D.head * 0.205, faceZ + 0.026),
+      new THREE.Vector3(0.05, D.head * 0.22, faceZ + 0.025),
+      new THREE.Vector3(0.105, D.head * 0.27, faceZ + 0.022),
+    ]);
+    const smile = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.014, 6, false), std('#8f4651'));
+    head.add(smile);
+    r.pulses.push(() => { smile.scale.y = 1 + (r.pose?.talk || 0) * 2.2; });
+  },
+
   hair_ponytail: (r) => {
     hairBase(r, { back: 0.34 });
     const { D, C, M, head } = r;

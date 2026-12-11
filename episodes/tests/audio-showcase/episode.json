@@ -1,0 +1,1238 @@
+{
+  "id": "audio-showcase",
+  "title": "Audio showcase",
+  "fps": 30,
+  "characters": [
+    {
+      "id": "ahan",
+      "library": "ashes-of-dharma",
+      "state": "ep2"
+    },
+    {
+      "id": "mira",
+      "library": "ashes-of-dharma",
+      "state": "default"
+    },
+    {
+      "id": "dantak",
+      "library": "ashes-of-dharma",
+      "state": "default"
+    },
+    {
+      "id": "soldier",
+      "library": "ashes-of-dharma",
+      "variant": 0
+    }
+  ],
+  "environment": {
+    "library": "ashes-of-dharma",
+    "location": "vayugram_burning"
+  },
+  "props": [],
+  "shots": [
+    {
+      "duration": 3,
+      "id": "s01",
+      "name": "Jump down + run (Ep3 S2)",
+      "environment": {
+        "location": "vayugram_ruined"
+      },
+      "characters": {
+        "ahan": [
+          {
+            "action": "place",
+            "at": [
+              -6.5,
+              1.75,
+              4
+            ],
+            "facing": 90
+          },
+          {
+            "action": "clip",
+            "clip": "crouch",
+            "start": 0,
+            "end": 0.45
+          },
+          {
+            "action": "jump",
+            "from": [
+              -6.5,
+              1.75,
+              4
+            ],
+            "to": [
+              -4.7,
+              0,
+              4.2
+            ],
+            "start": 0.5,
+            "end": 1.05,
+            "apex": 0.55
+          },
+          {
+            "action": "run",
+            "from": [
+              -4.7,
+              0,
+              4.2
+            ],
+            "to": [
+              1.6,
+              0,
+              4.6
+            ],
+            "start": 1.1,
+            "end": 2.9
+          },
+          {
+            "action": "clip",
+            "clip": "sword_ready",
+            "start": 1.1,
+            "blendIn": 0.2
+          }
+        ]
+      },
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              3.6,
+              1.6,
+              7.4
+            ],
+            "look": [
+              -5.2,
+              1.3,
+              4
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              3.8,
+              1.5,
+              7.2
+            ],
+            "look": [
+              -2,
+              1.1,
+              4.3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s02",
+      "name": "Sword duel (Ep3 S2)",
+      "environment": {
+        "location": "vayugram_ruined"
+      },
+      "characters": {
+        "ahan": [
+          {
+            "action": "place",
+            "at": [
+              -1.2,
+              0,
+              4.4
+            ],
+            "facing": 90
+          },
+          {
+            "action": "clip",
+            "clip": "sword_ready",
+            "start": 0
+          },
+          {
+            "action": "clip",
+            "clip": "sword_attack",
+            "start": 0.6
+          },
+          {
+            "action": "clip",
+            "clip": "sword_attack",
+            "start": 1.8,
+            "speed": 1.15
+          }
+        ],
+        "soldier": [
+          {
+            "action": "place",
+            "at": [
+              0.9,
+              0,
+              4.4
+            ],
+            "facing": -90
+          },
+          {
+            "action": "clip",
+            "clip": "sword_block",
+            "start": 0.55,
+            "end": 1.3
+          },
+          {
+            "action": "clip",
+            "clip": "hit_stagger",
+            "start": 2.05
+          },
+          {
+            "action": "clip",
+            "clip": "fall",
+            "start": 2.3,
+            "hold": true
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "sparks",
+          "at": [
+            0,
+            1.55,
+            4.4
+          ],
+          "t0": 0.92,
+          "seed": 21
+        },
+        {
+          "type": "sparks",
+          "at": [
+            0.2,
+            1.4,
+            4.4
+          ],
+          "t0": 2.08,
+          "seed": 22,
+          "color": "#ffb060"
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.2,
+              1.7,
+              9
+            ],
+            "look": [
+              -0.1,
+              1.2,
+              4.4
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              0.6,
+              1.6,
+              8.6
+            ],
+            "look": [
+              0.2,
+              1.1,
+              4.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s03",
+      "name": "Dantak throws Ahan into the wall (Ep1 S4)",
+      "environment": {
+        "location": "vayugram_burning"
+      },
+      "characters": {
+        "ahan": [
+          {
+            "action": "place",
+            "at": [
+              -3.4,
+              0,
+              4
+            ],
+            "facing": 90
+          },
+          {
+            "action": "clip",
+            "clip": "sword_ready",
+            "start": 0
+          },
+          {
+            "action": "clip",
+            "clip": "sword_attack",
+            "start": 0.3
+          },
+          {
+            "action": "clip",
+            "clip": "thrown",
+            "start": 1.05,
+            "hold": true
+          }
+        ],
+        "dantak": [
+          {
+            "action": "place",
+            "at": [
+              -1.2,
+              0,
+              4
+            ],
+            "facing": -90
+          },
+          {
+            "action": "clip",
+            "clip": "sword_block",
+            "start": 0.3,
+            "end": 0.95
+          },
+          {
+            "action": "clip",
+            "clip": "sword_slam",
+            "start": 0.6,
+            "speed": 1.4
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "sparks",
+          "at": [
+            -2.3,
+            1.6,
+            4
+          ],
+          "t0": 0.64,
+          "seed": 23
+        },
+        {
+          "type": "debris",
+          "at": [
+            -5.9,
+            0.9,
+            4
+          ],
+          "t0": 1.85,
+          "seed": 24
+        },
+        {
+          "type": "aura",
+          "attach": {
+            "character": "dantak",
+            "part": "root"
+          },
+          "radius": 1,
+          "height": 2.8,
+          "count": 50,
+          "light": 10,
+          "seed": 25
+        }
+      ],
+      "camera": {
+        "fov": 60,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.4,
+              2.3,
+              9.4
+            ],
+            "look": [
+              -3.9,
+              1,
+              4
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              0.4,
+              2.3,
+              9.4
+            ],
+            "look": [
+              -3.9,
+              1,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s04",
+      "name": "Mira drags Ahan up to the temple (Ep1 S5)",
+      "environment": {
+        "location": "vayugram_burning"
+      },
+      "characters": {
+        "mira": [
+          {
+            "action": "walk",
+            "from": [
+              0.15,
+              0,
+              -14.2
+            ],
+            "to": [
+              0.15,
+              0,
+              -18.6
+            ],
+            "start": 0.1,
+            "end": 2.9,
+            "backward": true
+          },
+          {
+            "action": "clip",
+            "clip": "drag_pull",
+            "start": 0
+          }
+        ],
+        "ahan": [
+          {
+            "action": "walk",
+            "from": [
+              0.35,
+              0,
+              -13.2
+            ],
+            "to": [
+              0.35,
+              0,
+              -17.6
+            ],
+            "start": 0.1,
+            "end": 2.9
+          },
+          {
+            "action": "clip",
+            "clip": "dragged",
+            "start": 0
+          }
+        ]
+      },
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              3.8,
+              2.6,
+              -13.6
+            ],
+            "look": [
+              0.25,
+              1.2,
+              -15.6
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              3.6,
+              2.6,
+              -15.4
+            ],
+            "look": [
+              0.25,
+              1.2,
+              -17.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s05",
+      "name": "Kneel, meditate, release (Ep4 S4)",
+      "environment": {
+        "location": "forgotten_shrine",
+        "roots": 0
+      },
+      "characterStates": {
+        "ahan": "ep4"
+      },
+      "characters": {
+        "ahan": [
+          {
+            "action": "place",
+            "at": [
+              0,
+              0.75,
+              0
+            ],
+            "facing": 0
+          },
+          {
+            "action": "clip",
+            "clip": "kneel",
+            "start": 0.1,
+            "end": 1
+          },
+          {
+            "action": "clip",
+            "clip": "meditate",
+            "start": 1,
+            "end": 1.95
+          },
+          {
+            "action": "clip",
+            "clip": "burst_release",
+            "start": 1.95,
+            "hold": true
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "attach": {
+            "character": "ahan",
+            "part": "root"
+          },
+          "radius": 0.7,
+          "height": 1.8,
+          "count": 30,
+          "size": 0.12,
+          "hot": "#ffd27a",
+          "cool": "#ffb52e",
+          "gain": 1.3,
+          "start": 1.4,
+          "fadeIn": 0.4,
+          "light": 12,
+          "seed": 26
+        },
+        {
+          "type": "burst",
+          "at": [
+            0,
+            0.9,
+            0
+          ],
+          "t0": 2.2,
+          "duration": 0.8,
+          "radius": 3.4,
+          "count": 90,
+          "light": 35,
+          "seed": 27
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0,
+              1.5,
+              5.2
+            ],
+            "look": [
+              0,
+              1.2,
+              0
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              0,
+              1.6,
+              4.3
+            ],
+            "look": [
+              0,
+              1.4,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s06",
+      "name": "Dantak transforms + chain (Ep5 S2 / Ep3 S3)",
+      "environment": {
+        "location": "vardhan_fortress"
+      },
+      "characterStates": {
+        "dantak": "transformed"
+      },
+      "characters": {
+        "dantak": [
+          {
+            "action": "place",
+            "at": [
+              0,
+              0,
+              -7.5
+            ],
+            "facing": 0
+          },
+          {
+            "action": "clip",
+            "clip": "roar_transform",
+            "start": 0.2
+          },
+          {
+            "action": "clip",
+            "clip": "summon",
+            "start": 1.7
+          }
+        ],
+        "ahan": [
+          {
+            "action": "place",
+            "at": [
+              0.3,
+              0,
+              -2.6
+            ],
+            "facing": 180
+          },
+          {
+            "action": "clip",
+            "clip": "sword_ready",
+            "start": 0
+          },
+          {
+            "action": "clip",
+            "clip": "hit_stagger",
+            "start": 2.1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "aura",
+          "attach": {
+            "character": "dantak",
+            "part": "root"
+          },
+          "radius": 1.1,
+          "height": 3,
+          "count": 90,
+          "light": 18,
+          "start": 0.4,
+          "seed": 28
+        },
+        {
+          "type": "chain",
+          "from": [
+            -0.75,
+            1.3,
+            -6.9
+          ],
+          "to": [
+            0.5,
+            1.3,
+            -2.7
+          ],
+          "t0": 1.95,
+          "extend": 0.25,
+          "end": 2.95,
+          "seed": 29
+        },
+        {
+          "type": "sparks",
+          "at": [
+            0.5,
+            1.3,
+            -2.7
+          ],
+          "t0": 2.12,
+          "count": 22,
+          "color": "#ff5a2a",
+          "seed": 30
+        }
+      ],
+      "camera": {
+        "fov": 52,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              4.8,
+              1.8,
+              -2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -6
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              4.8,
+              1.8,
+              -2.2
+            ],
+            "look": [
+              0,
+              1.7,
+              -6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s07",
+      "name": "Beam lift + Mira crouch (Ep1 S2)",
+      "environment": {
+        "location": "vayugram_burning"
+      },
+      "characters": {
+        "ahan": [
+          {
+            "action": "run",
+            "from": [
+              1.5,
+              0,
+              9.5
+            ],
+            "to": [
+              4.3,
+              0,
+              11.6
+            ],
+            "start": 0,
+            "end": 0.9
+          },
+          {
+            "action": "clip",
+            "clip": "lift",
+            "start": 0.95,
+            "hold": true
+          }
+        ],
+        "mira": [
+          {
+            "action": "place",
+            "at": [
+              3.9,
+              0,
+              12.9
+            ],
+            "facing": -150
+          },
+          {
+            "action": "clip",
+            "clip": "crouch",
+            "start": 0
+          },
+          {
+            "action": "clip",
+            "clip": "look_up",
+            "start": 0.9
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "fire",
+          "at": [
+            6.4,
+            0.4,
+            12
+          ],
+          "radius": 1.4,
+          "height": 3,
+          "count": 110,
+          "size": 0.36,
+          "gain": 1.15,
+          "hot": "#ffb347",
+          "cool": "#e0300a",
+          "light": 45,
+          "seed": 31
+        }
+      ],
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              0.4,
+              1.4,
+              16.5
+            ],
+            "look": [
+              4.2,
+              1.6,
+              11.6
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              0.4,
+              1.4,
+              16.5
+            ],
+            "look": [
+              4.2,
+              1.6,
+              11.6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "duration": 3,
+      "id": "s08",
+      "name": "Mira presses the token into the seal (Ep5 S5)",
+      "environment": {
+        "location": "prophecy_chamber",
+        "sealGlow": 1.2
+      },
+      "characterStates": {
+        "mira": "token_glow"
+      },
+      "characters": {
+        "mira": [
+          {
+            "action": "walk",
+            "from": [
+              0.6,
+              2.4,
+              -19.8
+            ],
+            "to": [
+              0.15,
+              2.4,
+              -22.3
+            ],
+            "start": 0,
+            "end": 1.5
+          },
+          {
+            "action": "clip",
+            "clip": "hold_token",
+            "start": 1.4,
+            "hold": true
+          }
+        ]
+      },
+      "camera": {
+        "fov": 50,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -2.3,
+              4.3,
+              -20.4
+            ],
+            "look": [
+              0.15,
+              3.9,
+              -22.9
+            ]
+          },
+          {
+            "t": 3,
+            "pos": [
+              -2.3,
+              4.3,
+              -20.4
+            ],
+            "look": [
+              0.15,
+              3.9,
+              -22.9
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "dialogue": [
+    {
+      "shot": "s03",
+      "line": "e1_l4",
+      "character": "ahan",
+      "start": 0.05
+    },
+    {
+      "shot": "s04",
+      "line": "e1_l5",
+      "character": "mira",
+      "start": 0.6
+    },
+    {
+      "shot": "s06",
+      "line": "e3_l3",
+      "character": "dantak",
+      "start": 0.25
+    },
+    {
+      "shot": "s07",
+      "line": "e1_l1",
+      "character": "mira",
+      "start": 0.2
+    },
+    {
+      "shot": "s07",
+      "line": "e1_l2",
+      "character": "ahan",
+      "start": 1.45
+    }
+  ],
+  "captions": [
+    {
+      "shot": "s01",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "JUMP DOWN + RUN (EP3 S2)"
+    },
+    {
+      "shot": "s02",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "SWORD DUEL (EP3 S2)"
+    },
+    {
+      "shot": "s03",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "DANTAK THROWS AHAN INTO THE WALL (EP1 S4)"
+    },
+    {
+      "shot": "s04",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "MIRA DRAGS AHAN UP TO THE TEMPLE (EP1 S5)"
+    },
+    {
+      "shot": "s05",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "KNEEL, MEDITATE, RELEASE (EP4 S4)"
+    },
+    {
+      "shot": "s06",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "DANTAK TRANSFORMS + CHAIN (EP5 S2 / EP3 S3)"
+    },
+    {
+      "shot": "s07",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "BEAM LIFT + MIRA CROUCH (EP1 S2)"
+    },
+    {
+      "shot": "s08",
+      "start": 0.1,
+      "end": 2.9,
+      "style": "hook",
+      "text": "MIRA PRESSES THE TOKEN INTO THE SEAL (EP5 S5)"
+    }
+  ],
+  "audio": [
+    {
+      "cue": "music",
+      "type": "music",
+      "track": "battle",
+      "start": 0,
+      "end": 24,
+      "volume": 0.42,
+      "fadeIn": 1,
+      "fadeOut": 2
+    },
+    {
+      "cue": "wind",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/wind_strong.wav",
+      "start": 0,
+      "end": 24,
+      "loop": true,
+      "volume": 0.25
+    },
+    {
+      "cue": "s01_whoosh_0.5",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/whoosh.wav",
+      "shot": "s01",
+      "start": 0.5,
+      "volume": 0.6
+    },
+    {
+      "cue": "s01_body_fall_1.05",
+      "type": "sfx",
+      "sfx": "body_fall",
+      "shot": "s01",
+      "start": 1.05,
+      "volume": 0.8
+    },
+    {
+      "cue": "s01_steps",
+      "type": "footsteps",
+      "surface": "stone",
+      "shot": "s01",
+      "character": "ahan",
+      "volume": 0.9
+    },
+    {
+      "cue": "s02_sword_slash_0.62",
+      "type": "sfx",
+      "sfx": "sword_slash",
+      "shot": "s02",
+      "start": 0.62,
+      "volume": 0.7
+    },
+    {
+      "cue": "s02_sword_clash_0.92",
+      "type": "sfx",
+      "sfx": "sword_clash",
+      "shot": "s02",
+      "start": 0.92,
+      "volume": 1
+    },
+    {
+      "cue": "s02_sword_slash_1.82",
+      "type": "sfx",
+      "sfx": "sword_slash",
+      "shot": "s02",
+      "start": 1.82,
+      "volume": 0.7,
+      "variant": 1
+    },
+    {
+      "cue": "s02_sword_clash_2.08",
+      "type": "sfx",
+      "sfx": "sword_clash",
+      "shot": "s02",
+      "start": 2.08,
+      "volume": 1,
+      "variant": 2
+    },
+    {
+      "cue": "s02_body_fall_2.9",
+      "type": "sfx",
+      "sfx": "body_fall",
+      "shot": "s02",
+      "start": 2.9,
+      "volume": 0.7
+    },
+    {
+      "cue": "s03_fire_crackle_0",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/fire_crackle.wav",
+      "shot": "s03",
+      "start": 0,
+      "volume": 0.45,
+      "end": 3
+    },
+    {
+      "cue": "s03_sword_clash_0.64",
+      "type": "sfx",
+      "sfx": "sword_clash",
+      "shot": "s03",
+      "start": 0.64,
+      "volume": 1,
+      "variant": 3
+    },
+    {
+      "cue": "s03_whoosh_1.05",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/whoosh.wav",
+      "shot": "s03",
+      "start": 1.05,
+      "volume": 0.9
+    },
+    {
+      "cue": "s03_stone_hit_1.85",
+      "type": "sfx",
+      "sfx": "stone_hit",
+      "shot": "s03",
+      "start": 1.85,
+      "volume": 1
+    },
+    {
+      "cue": "s03_drum_hit_1.85",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/drum_hit.wav",
+      "shot": "s03",
+      "start": 1.85,
+      "volume": 0.6
+    },
+    {
+      "cue": "s04_fire_crackle_0",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/fire_crackle.wav",
+      "shot": "s04",
+      "start": 0,
+      "volume": 0.3,
+      "end": 3
+    },
+    {
+      "cue": "s04_temple_bell_1.9",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/temple_bell.wav",
+      "shot": "s04",
+      "start": 1.9,
+      "volume": 0.5
+    },
+    {
+      "cue": "s04_steps",
+      "type": "footsteps",
+      "surface": "stone",
+      "shot": "s04",
+      "character": "mira",
+      "volume": 0.6
+    },
+    {
+      "cue": "s05_heartbeat_0.15",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/heartbeat.wav",
+      "shot": "s05",
+      "start": 0.15,
+      "volume": 0.9
+    },
+    {
+      "cue": "s05_heartbeat_1.15",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/heartbeat.wav",
+      "shot": "s05",
+      "start": 1.15,
+      "volume": 0.75
+    },
+    {
+      "cue": "s05_bell_distant_1",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/bell_distant.wav",
+      "shot": "s05",
+      "start": 1,
+      "volume": 0.7
+    },
+    {
+      "cue": "s05_flame_burst_2.15",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/flame_burst.wav",
+      "shot": "s05",
+      "start": 2.15,
+      "volume": 1.1
+    },
+    {
+      "cue": "s06_roar_0.25",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/roar.wav",
+      "shot": "s06",
+      "start": 0.25,
+      "volume": 0.9
+    },
+    {
+      "cue": "s06_armour_crack_0.5",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/armour_crack.wav",
+      "shot": "s06",
+      "start": 0.5,
+      "volume": 0.8
+    },
+    {
+      "cue": "s06_chain_rattle_1.95",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/chain_rattle.wav",
+      "shot": "s06",
+      "start": 1.95,
+      "volume": 1
+    },
+    {
+      "cue": "s06_punch_2.12",
+      "type": "sfx",
+      "sfx": "punch",
+      "shot": "s06",
+      "start": 2.12,
+      "volume": 0.8
+    },
+    {
+      "cue": "s06_rumble_low_0",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/rumble_low.wav",
+      "shot": "s06",
+      "start": 0,
+      "volume": 0.5,
+      "end": 3
+    },
+    {
+      "cue": "s07_fire_crackle_0",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/fire_crackle.wav",
+      "shot": "s07",
+      "start": 0,
+      "volume": 0.8,
+      "end": 3
+    },
+    {
+      "cue": "s07_steps",
+      "type": "footsteps",
+      "surface": "stone",
+      "shot": "s07",
+      "character": "ahan",
+      "volume": 0.8
+    },
+    {
+      "cue": "s07_wood_crash_0.95",
+      "type": "sfx",
+      "sfx": "wood_crash",
+      "shot": "s07",
+      "start": 0.95,
+      "volume": 0.6
+    },
+    {
+      "cue": "s08_latch_1.9",
+      "type": "sfx",
+      "sfx": "latch",
+      "shot": "s08",
+      "start": 1.9,
+      "volume": 0.9
+    },
+    {
+      "cue": "s08_stone_grind_2.15",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/stone_grind.wav",
+      "shot": "s08",
+      "start": 2.15,
+      "volume": 0.8,
+      "end": 3
+    },
+    {
+      "cue": "s08_sub_drop_2.2",
+      "type": "sample",
+      "file": "assets/audio/sfx/synth/sub_drop.wav",
+      "shot": "s08",
+      "start": 2.2,
+      "volume": 0.45
+    }
+  ],
+  "transitions": [],
+  "voiceLines": "ashes-of-dharma-s01"
+}

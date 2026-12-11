@@ -1,6 +1,10 @@
 // Environment presets. Each preset is a pure function of (spec, seed) -> scene objects.
 import * as THREE from 'three';
 import { rng } from './timeline.js';
+import { buildVayugram } from './locations/vayugram.js';
+import { buildTempleChamber, buildEscapePassage, buildForgottenShrine } from './locations/underground.js';
+import { buildVardhan, buildTheDeep } from './locations/vardhan.js';
+import { buildBookshop } from './locations/bookshop.js';
 
 const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, ...extra });
 
@@ -100,7 +104,16 @@ function nightForestPath(scene, env, profile) {
   };
 }
 
-export const ENVIRONMENT_PRESETS = { night_forest_path: nightForestPath };
+export const ENVIRONMENT_PRESETS = {
+  cozy_bookshop: buildBookshop,
+  night_forest_path: nightForestPath,
+  vayugram: buildVayugram,
+  temple_chamber: buildTempleChamber,
+  escape_passage: buildEscapePassage,
+  forgotten_shrine: buildForgottenShrine,
+  vardhan: buildVardhan,
+  the_deep: buildTheDeep,
+};
 
 export function buildEnvironment(scene, env, profile) {
   const preset = ENVIRONMENT_PRESETS[env.preset];

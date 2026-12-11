@@ -24,15 +24,72 @@
     "states": ["light_injuries", "damaged_armour", "torn_right_sleeve", "corruption_mark_small", "corruption_mark_spreading", "sword_golden_flame", "token_glow", "chest_symbol_bright", "corruption_leaving"]
   },
   "environments": [
-    { "id": "night_forest_path", "universe": "poc", "source": "renderer/engine/environment.js", "status": "temporary" }
+    { "id": "night_forest_path", "universe": "poc", "source": "renderer/engine/environment.js", "status": "temporary" },
+    { "id": "vayugram", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/vayugram.js", "variants": ["burning", "ruined"], "library": "creative/story-bibles/ashes-of-dharma/locations.json", "status": "approved" },
+    { "id": "temple_chamber", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/underground.js", "states": ["doorOpen", "mural (veins|revealed)", "channels", "slotGlow"], "status": "approved" },
+    { "id": "escape_passage", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/underground.js", "status": "approved" },
+    { "id": "forgotten_shrine", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/underground.js", "states": ["roots 0..1"], "status": "approved" },
+    { "id": "vardhan", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/vardhan.js", "libraryIds": ["vardhan_fortress", "prophecy_chamber"], "states": ["doorOpen", "sealGlow", "lightning"], "status": "approved" },
+    { "id": "the_deep", "universe": "ashes-of-dharma", "source": "renderer/engine/locations/vardhan.js", "states": ["eyeOpen 0..1"], "status": "approved" }
+  ],
+  "murals": [
+    { "id": "seven_kingdoms", "source": "renderer/engine/murals.js", "variants": ["veins", "revealed"], "notes": "Original procedural pixel art.", "status": "approved" },
+    { "id": "prophecy", "source": "renderer/engine/murals.js", "notes": "Seven kingdoms + crowned golden rider on a white horse; redrawn so the raised sword cannot read as a horn.", "status": "approved" }
+  ],
+  "audio": {
+    "status": "approved",
+    "dialogue": { "tool": "tools/voice-lines.mjs (npm run voices)", "lines": "creative/seasons/ashes-of-dharma-s01/dialogue.json", "output": "assets/audio/dialogue/ashes-of-dharma-s01/ (23 wav + manifest with lip-sync envelopes)" },
+    "sfx": { "tool": "tools/sfx-synth.mjs (npm run sfx)", "output": "assets/audio/sfx/synth/ (25 wav + index.json)" },
+    "mixer": "tools/media.mjs buildSoundtrack: sfx / dialogue / music buses, music side-chain ducked under dialogue; cue types sample + music (loop, fades, rate, offset)",
+    "music": "assets/audio/music/incompetech/ (5 tracks, CC BY 4.0, credits required) — see catalogue.json",
+    "recorded": "assets/audio/sfx/kenney/ (181 CC0 sounds: RPG Audio + Impact Sounds)",
+    "catalogue": "assets/audio/catalogue.json — purpose-based lookup (type 'sfx' / music 'track' / footsteps 'surface')",
+    "gaps": ["screams / crowd panic (Freesound needs the creator's own account)"],
+    "showcase": "episodes/tests/audio-showcase"
+  },
+  "animations": {
+    "source": "renderer/engine/clips.js",
+    "status": "approved",
+    "showcase": "episodes/tests/anim-showcase (npm run make -- --episode episodes/tests/anim-showcase/episode.json)",
+    "poseSheets": "assets/animations/pose-sheets.json (node tools/model-sheet.mjs --sheets assets/animations/pose-sheets.json)",
+    "locomotion": ["walk", "walk backward", "run", "jump (ballistic, e.g. off a wall)", "turn", "look (yaw + pitch)", "talk", "react"],
+    "heldPoses": ["sword_ready", "sword_block", "sword_raise", "kneel", "kneel_defeated", "meditate", "sit_ground", "sit_chair", "crouch", "lie_back", "point", "reach", "hold_token", "drag_pull", "dragged", "look_up", "lift"],
+    "actions": ["sword_attack", "sword_slam", "thrown", "fall", "get_up", "roar_transform", "summon", "hit_stagger", "grab_arm", "burst_release"]
+  },
+  "effects": {
+    "source": "renderer/engine/effects.js",
+    "status": "approved",
+    "showcase": "episodes/tests/fx-showcase (npm run make -- --episode episodes/tests/fx-showcase/episode.json)",
+    "types": {
+      "fire": "voxel flames; disk or segment (blade/beam); optional flickering light; Ep1 houses, braziers, Ep4–5 golden fire",
+      "smoke": "rising, growing smoke column; Ep1, Ep3",
+      "flow": "particles swirling from a region to a target; Ep1 S5 ash rising to the bell",
+      "stream": "motes along polylines; Ep2 S3 King's Harvest",
+      "burst": "one-shot radial wave + ring + light; Ep4 S4 flame burst, Ep5 S3 divine fire",
+      "aura": "dark swirl + red embers + red light, attachable; Dantak's corruption, Ep5 transformation",
+      "chain": "lashing chain from A to B with extend/retract; Ep3 S3, Ep5 S2",
+      "sparks": "ballistic sword-clash sparks + flash; all fights",
+      "debris": "thrown chunks + dust puff; wall impact, beam crash, chain on door",
+      "lightning": "branching bolt + location flash; Ep5"
+    }
+  },
+  "interiorParts": { "source": "renderer/engine/interiors.js", "items": ["masonryWall (with openings)", "room (skip walls)", "pillar (broken)", "runeStrip (emissive glyphs)", "sconce"] },
+  "setPieces": {
+    "source": "renderer/engine/set-pieces.js",
+    "items": ["house (intact/burning/ruined)", "cart (plain/prisoner, charred)", "stoneWall", "well", "crate", "hay", "pots", "banner (corruption)", "torchPost (fire/holy)", "bellArch (swinging pivot)", "temple (sandstone, steps, porch, tower, side tunnel)"],
+    "status": "approved"
+  },
+  "engineSystems": [
+    { "id": "batchStatic", "source": "renderer/engine/batch.js", "notes": "Merges static meshes by material: ~1,100-1,300 blocks become ~45-50 draw calls." },
+    { "id": "skyDome / particleField", "source": "renderer/engine/atmosphere.js", "notes": "Gradient sky and deterministic falling-ash and rising-ember particles." }
   ],
   "props": [
     { "id": "lantern", "universe": "poc", "source": "renderer/engine/props.js", "status": "temporary" },
     { "id": "glowing_eyes", "universe": "shared", "source": "renderer/engine/props.js", "status": "reusable" }
   ],
   "planned": {
-    "environments": ["vayugram_village", "vayugram_temple", "temple_chamber", "escape_passage", "forgotten_shrine", "vardhan_fortress", "prophecy_chamber", "the_deep"],
-    "effects": ["fire", "smoke", "ash_falling", "ash_rising", "golden_energy", "black_roots", "flame_burst", "storm_lightning", "golden_sword_flame_vfx", "corruption_aura"],
-    "animations": ["run", "sword_attack", "sword_block", "thrown", "fall", "kneel", "meditate", "lift", "drag", "charge", "jump_down"]
+    "environments": [],
+    "effects": [],
+    "animations": []
   }
 }

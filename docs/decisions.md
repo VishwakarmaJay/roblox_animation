@@ -2,6 +2,57 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-02 — Episode 1 produced
+- `episodes/season-01/episode-001/generate.mjs` → `episode.json`: 10 shots, 30 s. Staging maths (beam pivot, facing angles) is computed, not guessed.
+- New engine features: animated set objects per shot (`shot.objects`, e.g. the falling beam and the bell pivot), location anchors for fires, `tools/anchors.mjs`, `tools/contact-sheet.mjs` (frame review) and `tools/description.mjs` (YouTube description with credits taken from the mix; refuses if QA failed).
+- Vertical-frame staging rules learned (apply to every episode):
+  - No side-by-side two-shots; use over-the-shoulder with a longer lens (≈34°) from further back.
+  - Keep characters at least 4 m from a ~48° lens, or they fill the frame.
+  - Route entrances so nobody runs at or kneels in front of the lens.
+  - Check that root motion doesn't land a character inside a wall.
+- Non-helmeted eyes are matte (glossy eyes caught firelight as glowing slits).
+- The final render was interrupted mid-shot once; it resumed with completed shots reused, which validated the resumability design.
+
+## 2026-12-01 — Audio system
+- All 23 Season 1 lines are pre-generated with Piper in the locked voices (`npm run voices`), with pronunciation respellings (Vairaj → "Vy-raaj", Ahan → "Uh-hun", Kalki → "Kal-kee") that need the creator's ear to confirm. A line is regenerated only when its text, voice or settings change.
+- Lip sync comes from each line's real loudness envelope (30 fps). Episodes place a line (`{shot, line, start}`), and the renderer animates that speaker's mouth automatically. Duration and captions come from the manifest.
+- There are 25 sound effects synthesised in FFmpeg (`npm run sfx`) — all our own work, with no licences to track.
+- The mixer has three buses (sfx, dialogue, music), and music is side-chain ducked under dialogue.
+- Kenney's download endpoint requires a browser session, so those packs need the creator's approval and a browser download (not scripted around).
+- After approval: 5 incompetech tracks (CC BY 4.0) and Kenney RPG Audio + Impact Sounds (181 CC0 files) were added. Both zips were inspected first: only audio and licence files were extracted, and the `.url` shortcuts were skipped.
+- `assets/audio/catalogue.json` maps purposes (`sword_clash`, `stone_hit`, `footsteps_stone`, music `battle`/`dread`/…) to files, with optional synth layers. Episodes ask for a purpose, not a file. Music credit lines flow into each episode's report.
+
+## 2026-12-01 — Animation system
+- `renderer/engine/clips.js`: 27 clips (17 held poses, 10 actions) as keyframed joint poses with optional root motion. The engine builds a procedural base pose (idle/walk/run/jump/talk/react) and blends clips over it with fade-in/out weights. Still a pure function of time.
+- Pose channels are side-mirrored (`out`, `tw`), so one clip works for either arm. Root motion is authored in the local frame (+z forward) and persists after the clip, so a character thrown backward stays where it landed.
+- Track types: `walk`/`run` (with `backward`, `facing`), `jump` (ballistic arc), `clip` (`start`, `speed`, `end`, `hold`, `blendIn`, `blendOut`), and `look` with an optional pitch.
+- Block characters have no knees, so kneel/crouch/sit poses are tuned so the leg ends rest on the floor.
+- Staging lessons from the showcase:
+  - 9:16 frames are narrow, so stage action toward or away from the camera, not across it.
+  - Keep burst radius smaller than the camera distance.
+  - Spark and burst lights are brief flashes, or they white out close-ups.
+
+## 2026-12-01 — Effects system
+- `renderer/engine/effects.js`: 10 effect types (fire, smoke, flow, stream, burst, aura, chain, sparks, debris, lightning). Each is a pure function of shot time built from instanced voxel cubes: deterministic, block-styled, and about 1–1.5 ms of GPU time per frame.
+- Episodes declare effects per shot (`shot.effects`), placed in the world (`at`) or attached to a character part (`attach: {character, part}`, e.g. Ahan's `weapon`), with start/end fade windows. The `lightning` effect drives the location's flash.
+- Episodes can now reference the locked libraries: `characters: [{id, library, state}]`, `environment: {library, location}`, plus per-shot `environment` overrides (which may switch location) and `characterStates`.
+- Bug found by the showcase and fixed: a shot switching location kept the episode's default location builder.
+- The shot-change detector now also hashes the referenced library files, so editing a locked design re-renders affected shots.
+- Lesson learned: dark effects at night need an emissive or light component (the aura carries red embers and a red light); keep fire gain around 1.2–1.5 or it tone-maps to white.
+
+## 2026-12-01 — Remaining Season 1 locations
+- Underground sets (`temple_chamber`, `escape_passage`, `forgotten_shrine`) share masonry parts from `interiors.js`. Vardhan Fortress and the prophecy chamber are **one map**, so Ep 5 S4–S5 can move continuously from the courtyard through the sealed door. `the_deep` is a separate void.
+- Story states are location parameters (door open, mural variant, root growth, seal glow, lightning, eye open), so an episode drives them over time instead of swapping sets.
+- Murals are original pixel art painted in code (`murals.js`). The prophecy rider was redrawn after review because the raised sword read as a unicorn horn, which would be disrespectful for a Kalki mural.
+- Lessons learned: keep panels at least 10 cm off any coplanar surface (z-fighting stripes); keep emissive below ~1 for saturated colours; large outdoor maps need a lighter fog colour, or everything crushes to black.
+
+## 2026-12-01 — Location system (Vayugram)
+- The village and temple are one connected map, because Ep 1 S5 needs the square, steps and bell in one continuous space. Variants: `burning` (Ep 1) and `ruined` (Ep 3), defined in `locations.json`.
+- Locations expose named anchors (for example `temple_steps_base`, `stone_wall_hide`, `beam_house_front`) so episodes place characters by name, not raw coordinates.
+- Static geometry is merged per material (`batch.js`): about 1,100 meshes become about 50 draw calls, and a 540×960 view renders in 1–6 ms. Dynamic parts (the bell pivot and the falling beam) stay separate.
+- Review tool: `npm run locations` renders a layout overview plus vertical 9:16 views to `output/location-sheets/<universe>/`.
+- Fire, smoke and ash are basic placeholders (emissive embers, flickering lights, particle points); the effects stage replaces them with proper effects.
+
 ## 2026-12-01 — Character asset system
 - Characters are fully data-driven: `characters.json` gives the body type, scale, colours, accessories and named story states, and `renderer/engine/accessories.js` holds the 31 reusable parts. Episodes pick a state; they never override a look.
 - Handedness: characters face +z, so their own right side is −x. Ahan's corruption mark is on his right arm.

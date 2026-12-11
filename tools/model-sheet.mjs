@@ -21,7 +21,7 @@ const font = path.join(outDir, 'label.ttf');
 fs.copyFileSync('C:/Windows/Fonts/arialbd.ttf', font);
 
 // drawtext needs ':' and '\'' escaped inside text.
-const esc = (s) => s.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\u2019");
+const esc = (s) => s.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/%/g, ' pct').replace(/'/g, "\u2019");
 
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}`;

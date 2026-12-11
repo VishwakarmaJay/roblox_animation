@@ -43,9 +43,12 @@ hermes
 
 Project-owned guidance is under `.hermes/`:
 
-- [`SOUL.md`](../.hermes/SOUL.md) — project-specific studio persona; a copy is active as `%LOCALAPPDATA%\hermes\SOUL.md`.
-- [`studio-production`](../.hermes/skills/studio-production/SKILL.md) — production workflow and project constraints.
-- [`episode-spec-authoring`](../.hermes/skills/episode-spec-authoring/SKILL.md) — structured episode and shot specifications.
+- [`SOUL.md`](../.hermes/SOUL.md) — production director / orchestrator persona; a copy is active as `%LOCALAPPDATA%\hermes\SOUL.md` (re-copy it after editing).
+- [`studio-orchestrator`](../.hermes/skills/studio-orchestrator/SKILL.md) — one orchestrator splits a job, runs subagents in parallel with `delegate_task`, verifies, and runs GPU work serially.
+- [`studio-production`](../.hermes/skills/studio-production/SKILL.md) — spec-to-final workflow with a production-grade checklist (three.js + Node pipeline).
+- [`episode-spec-authoring`](../.hermes/skills/episode-spec-authoring/SKILL.md) — the real episode spec schema, anchors, voice lines and `npm run check`.
+
+Delegation: `delegation.max_concurrent_children: 3` in Hermes config (default 10) to keep the free account's usage in check. Verified 2026-12-11: Hermes picked `studio-orchestrator` on its own and ran two read-only subagents in parallel.
 - [`video-to-skill`](../.hermes/skills/video-to-skill/SKILL.md) — turn a user-provided tutorial/video into an inspected, attributable skill.
 
 This repository is trusted by Hermes for project skills. Hermes also has its bundled skills, including `youtube-content` and `manim-video`.

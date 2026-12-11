@@ -4,6 +4,7 @@
 //   npm run make -- --profile final
 //   npm run make -- --shot s02            # force re-render of one shot only
 //   npm run make -- --force               # re-render every shot
+//   npm run check -- --episode <path>     # validate the spec only (no GPU, no output)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -127,6 +128,7 @@ async function main() {
   const total = v.totalDuration, totalFrames = ep.shots.reduce((n, s) => n + Math.round(s.duration * ep.fps), 0);
   if (onlyShot && !ep.shots.some((s) => s.id === onlyShot)) throw new Error(`No shot "${onlyShot}"`);
   log(`Episode ${ep.id} "${ep.title}" — ${ep.shots.length} shots, ${total}s, profile=${profileName} ${profile.width}x${profile.height}`);
+  if (flag('check')) { log(`Spec valid (${totalFrames} frames, ${ep.dialogue?.length ?? 0} dialogue entries). --check: nothing rendered.`); process.exit(0); }
 
   const outDir = path.join(ROOT, 'output', ep.id, profileName);
   const workDir = path.join(outDir, 'work');

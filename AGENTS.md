@@ -1,5 +1,8 @@
 # MASTER PROJECT PROMPT — AI ANIMATED SHORTS STUDIO
 
+> This is the Codex/Hermes copy of `CLAUDE.md`; keep both in sync.
+> Updated 2026-12-11 to match the code: the renderer is **three.js** (WebGL in headless Edge) and the pipeline runs on **Node.js**. Blender and Python are no longer part of the production path. History of these decisions: [docs/decisions.md](docs/decisions.md).
+
 ## 1. YOUR ROLE
 
 You are the lead software architect, 3D animation engineer, AI workflow engineer, automation developer and technical production director for a project called:
@@ -8,7 +11,7 @@ You are the lead software architect, 3D animation engineer, AI workflow engineer
 
 We are building an original, AI-assisted, highly automated 3D animated storytelling studio that produces cinematic, Roblox-inspired YouTube Shorts.
 
-The goal is to build a reusable production system that can eventually automate the complete process:
+The goal is a reusable production system that can eventually automate the complete process:
 
 1. Research trends and storytelling formats.
 2. Develop original story universes.
@@ -32,534 +35,259 @@ The system must be designed for repeatable production of entire seasons, not jus
 
 # 2. HARDWARE AND ENVIRONMENT
 
-Our actual development environment:
-
 - Operating system: Windows 11.
 - CPU: AMD Ryzen 7 6800H.
-- GPU: NVIDIA RTX 3050 Laptop GPU.
-- Dedicated VRAM: 4 GB.
+- GPU: NVIDIA RTX 3050 Laptop GPU, 4 GB VRAM.
 - System RAM: 24 GB.
 - Storage: 512 GB SSD.
-- GPU TGP: Currently unknown.
 
-Hardware restrictions are mandatory architectural considerations.
+Installed and used by the pipeline:
+
+- Node.js (v26 at the time of writing). **Python is not installed** and is not required.
+- Microsoft Edge, driven headless by `playwright-core` (`config/render.json` → `browser.channel: "msedge"`, D3D11 ANGLE, high-performance GPU).
+- FFmpeg (system install, plus `ffmpeg-static` / `ffprobe-static` from npm).
+- Piper TTS standalone Windows build in `vendor/piper/`, voice models in `vendor/voices/` (not in Git).
+- Git.
 
 ### Hardware rules
 
-- Use Blender Eevee as the primary renderer.
-- Do not depend on Blender Cycles GPU rendering.
-- Avoid large locally executed video-generation models.
-- Do not require cloud GPU rendering.
-- Keep ComfyUI optional.
-- Do not run AI image generation and heavy Blender rendering simultaneously.
-- Use low-poly and block-style reusable geometry.
-- Use optimized textures and materials.
-- Render individual shots instead of entire episodes as one job.
-- Support preview rendering at reduced resolution.
-- Implement render recovery and resumability.
-- Monitor VRAM, RAM, GPU temperature and render performance where possible.
-- Keep temporary render files manageable.
+- three.js (WebGL) is the renderer. Do not reintroduce Blender or Cycles as a required dependency.
+- Render **one shot at a time** on the single GPU. Never run two render jobs, or image generation and rendering, at the same time.
+- Use low-poly, block-style geometry built from reusable parts; merge static geometry per material (`renderer/engine/batch.js`).
+- Keep effects to instanced voxel cubes (≈1–1.5 ms GPU per frame each).
+- Preview profile (540×960) for iteration; final profile (1080×1920) for release.
+- Every render is resumable and shot-level; unchanged shots are reused.
+- Monitor VRAM, RAM, GPU temperature and frame time (`nvidia-smi` sampling in `tools/make.mjs`, written to `report.json`).
+- Measured baseline: POC rendered 1080×1920 in ~35 s with ~0.8 GB peak VRAM. Always benchmark again rather than assume.
 
-The initial target output is:
+### Output standard
 
-- Resolution: 1080 × 1920.
-- Aspect ratio: 9:16.
-- Frame rate: 30 FPS.
-- Format: MP4.
-- Video codec: H.264.
-- Audio codec: AAC.
-
-Do not assume this configuration can render at a particular speed. Benchmark it.
+- 1080 × 1920, 9:16, 30 FPS, MP4, H.264 `yuv420p`, AAC 48 kHz 192 kbps, `+faststart`.
 
 ---
 
 # 3. CREATIVE DIRECTION
 
-We want original animated stories inspired by the visual language of Roblox.
-
-We do NOT want to copy Roblox games, creators, scripts, characters or copyrighted animation.
+Original animated stories inspired by the visual language of Roblox. Do NOT copy Roblox games, creators, scripts, characters or copyrighted animation.
 
 ### Visual identity
 
-- Block-style characters.
-- Stylized 3D environments.
-- Expressive character movements.
-- Cinematic camera movement.
-- Dramatic lighting.
-- Atmospheric environments.
-- Carefully designed sound effects.
-- Consistent character proportions.
-- Consistent clothing and colours.
-- Original character designs.
-- Strong vertical composition for Shorts.
+- Block-style characters with consistent proportions, clothing, colours and faces.
+- Stylized 3D environments, dramatic lighting, atmosphere (fog, ash, embers).
+- Expressive movement, cinematic camera, strong vertical composition.
+- Carefully designed sound.
 
-The overall production quality should feel like a professionally directed animated game-world short film.
+The overall quality should feel like a professionally directed animated game-world short film.
 
 ### Story format
 
-- Mixed genres.
-- English language.
-- Multiple-part stories.
-- Continuous cliffhangers.
-- Recurring characters.
-- Consistent fictional universes.
-- Strong opening hooks.
-- Interesting reveals.
-- Emotional character reactions.
-- Memorable episode endings.
+- Mixed genres, English, multi-part stories with cliffhangers, recurring characters and consistent universes.
+- Strong opening hooks (first second is the most striking image), reveals, emotional reactions, memorable endings.
 
-The first story universe and theme have NOT been finalized.
+### Current universe
 
-Do not permanently create story characters or lock a season concept yet.
-
-Build the production engine so that different fictional universes and genres can be supported.
+- **Ashes of Dharma — Season 1 is LOCKED** (5 × 30 s, non-commercial). Bible: `creative/story-bibles/ashes-of-dharma/`. Production script: `creative/seasons/ashes-of-dharma-s01/script.md` (v1.1).
+- Anything marked LOCKED changes only with the creator's approval. Analytics never change the bible on their own.
+- The engine stays universe-agnostic: new universes are new data folders, not new engine code.
 
 ---
 
 # 4. TECHNOLOGY STACK
 
-Use the following technology stack unless a technical incompatibility is discovered.
+### Core
 
-### Core development
-
-- Codex.
-- Python 3.12 or a compatible version.
+- Node.js (ES modules), npm.
+- three.js `^0.187` for scenes, characters, effects and rendering.
+- `playwright-core` driving headless Edge to render frames.
+- FFmpeg / ffprobe for encoding, mixing, captions and QA.
+- JSON for episode specs, libraries and configuration (`config/render.json`).
 - Git.
-- SQLite.
-- YAML configuration.
-- JSON episode specifications.
 
 ### 3D production
 
-- Blender.
-- Blender Python API.
-- Blender Eevee.
-- Blockbench, optionally, for block-style character and prop modelling.
-- Reusable character rigs.
-- Reusable animation actions.
-- Reusable environments.
+- Procedural block characters from data (`characters.json` + `renderer/engine/accessories.js`, 31 reusable parts).
+- Procedural locations with named anchors and story-state parameters (`locations.json` + `renderer/engine/locations/*`).
+- Keyframed clip library (`renderer/engine/clips.js`, 27 clips) blended over a procedural base pose.
+- Voxel effects (`renderer/engine/effects.js`, 10 types).
+- Optional: Blockbench for prop/character modelling; Blender only as an optional authoring tool, never in the render path.
 
 ### AI and creative assistance
 
-- Codex for scripts, storyboards, code and orchestration.
-- MCP integrations for controlled access to development tools.
-- ComfyUI as an optional local image-generation system.
-- Do not require paid AI generation APIs.
+- Codex and Hermes (and Claude Code, see `CLAUDE.md`) for scripts, storyboards, code and orchestration. Hermes runs on the free ChatGPT account via the `openai-codex` provider (see `docs/hermes-codex-setup.md`).
+- MCP only for controlled tool access; the pipeline must run without any agent.
+- ComfyUI remains optional and is not installed. No paid generation APIs.
 
-### Post-production
+### Audio
 
-- FFmpeg.
-- Audacity.
-- Optional Remotion for animated titles and captions.
-- Offline TTS where suitable.
+- Piper TTS (offline) in locked character voices, with lip-sync envelopes.
+- FFmpeg-synthesised SFX (`npm run sfx`), Kenney CC0 packs, incompetech CC BY music via `assets/audio/catalogue.json`.
+- Three-bus mixer (sfx, dialogue, music) with side-chain ducking.
 
-### Automation
+### Publishing (not yet built)
 
-- Python production orchestrator.
-- SQLite job tracking.
-- Background job execution.
-- Retry management.
-- Scheduled tasks.
-- Structured logs.
-- Automatic validation.
-
-### Publishing
-
-- YouTube Data API.
-- Google OAuth 2.0.
-- Resumable uploads.
-- Automatic metadata.
-- Thumbnail generation.
-- Scheduling.
-- Analytics retrieval.
-
-Use official APIs where available.
-
-Do not depend on browser automation for YouTube uploads.
+- YouTube Data API, Google OAuth 2.0, resumable uploads, scheduling, analytics. Official APIs only; no browser automation for uploads.
 
 ---
 
-# 5. MCP INTEGRATION STRATEGY
+# 5. AGENTS, MCP AND PARALLEL WORK
 
-Investigate available MCP servers before installing anything.
+## A. MCP
 
-Prioritize:
+- MCP is an interface for agents, not part of the pipeline. Everything must run with `npm run …` alone.
+- A Blender MCP is available in some sessions; use it only for optional asset inspection. Do not make the pipeline depend on it.
+- Do not install additional MCP servers without a clear need. Never execute untrusted downloaded scripts without inspecting them.
 
-1. Blender MCP for scene inspection and scene manipulation.
-2. Filesystem MCP restricted to the project directory.
-3. GitHub MCP if useful for repository management.
-4. Video editing MCP for media operations, if reliable.
+## B. Orchestrator and parallel workers
 
-Evaluate community Blender MCP implementations, including:
+Large jobs (an episode, a season pass, an audit) are run by **one orchestrator** that splits the work, dispatches **parallel subagents**, and integrates and verifies their results.
 
-- BlendRelay MCP.
-- djeada Blender MCP.
-- Other maintained Blender MCP implementations.
+The orchestrator:
 
-Compare:
+1. Reads the script, bible, existing episode specs and `docs/decisions.md`.
+2. Breaks the job into independent units with **disjoint file ownership** (one writer per file).
+3. Dispatches the parallel units at once, each with a self-contained brief: goal, files it owns, files it may read, constraints, and the exact check it must run.
+4. Runs the **GPU-bound steps itself, one at a time** (renders, sheets). Subagents never render in parallel.
+5. Reviews every result against the acceptance checks before accepting it. A subagent's report is a claim, not proof.
+6. Integrates, renders, runs QA, and reports what was verified and what was not.
 
-- Repository activity.
-- Licence.
-- Blender compatibility.
-- Windows compatibility.
-- Security.
-- Documentation.
-- Available operations.
-- Reliability.
+Good parallel units:
 
-Select only ONE Blender MCP initially.
+| Unit | Owns | Check |
+|---|---|---|
+| Episode spec author (one per episode) | `episodes/<season>/<ep>/generate.mjs`, `episode.json` | `node generate.mjs` then `npm run check -- --episode <path>` (validates, renders nothing) |
+| Continuity reviewer | read-only | report against bible states, props, colour rule |
+| Location/asset builder (one per location) | its `renderer/engine/locations/<x>.js` or library entry | `npm run locations -- --only <id>` (run by orchestrator) |
+| Audio designer | `assets/audio/catalogue.json` entries, cue lists | `npm run sfx` / `npm run voices` results, credits logged |
+| QA reviewer | read-only | contact sheets + `report.json` review |
+| Metadata writer | `output/<id>/<profile>/description.txt` | `tools/description.mjs` (refuses if QA failed) |
 
-Do not install every available MCP.
-
-MCP is an interface for Codex. The actual production pipeline must be executable independently using Python and Blender scripts.
-
-Never execute untrusted downloaded scripts without inspecting them.
+Never parallelise: two writers on the same file, two GPU renders, or a step that needs another step's output (dispatch it after that output exists).
 
 ---
 
 # 6. PROJECT ARCHITECTURE
 
-Create a clean modular project.
-
-Use this proposed structure:
-
+```
 roblox-animation-studio/
-
-    AGENTS.md
-    README.md
-    .gitignore
-    .mcp.json
-    pyproject.toml
-
-    config/
-        studio.yaml
-        render.yaml
-        audio.yaml
-        youtube.yaml
+    AGENTS.md / CLAUDE.md          agent instructions (keep in sync)
+    package.json                   npm scripts: make, preview, final, sheets, locations, voices, sfx
+    config/render.json             profiles (preview/final), export profile, browser args, retries
 
     creative/
-        research/
-        universes/
-        story-bibles/
-        seasons/
+        story-bibles/<universe>/   bible.md, characters.json, locations.json, model-sheets.json
+        seasons/<season>/          script.md, script-original.md, script-notes.md, season.json, dialogue.json
 
     assets/
-        characters/
-        environments/
-        props/
-        animations/
-        materials/
-        textures/
-        audio/
+        registry.json              asset registry
+        animations/                pose sheets
+        audio/                     catalogue.json, CREDITS.md, sfx/, music/, dialogue/<season>/
 
-    blender/
-        templates/
-        rigs/
-        scripts/
-        scenes/
+    renderer/
+        index.html                 shot renderer page (driven by tools/make.mjs)
+        sheet.html, location.html  review pages
+        engine/                    main, timeline, character, accessories, parts, clips, effects,
+                                   environment, atmosphere, materials, props, set-pieces, interiors,
+                                   murals, batch, locations/*
 
     episodes/
-        season-01/
-            episode-001/
+        <season>/<episode>/        generate.mjs → episode.json
+        standalone/, tests/, poc/
 
-    automation/
-        orchestrator.py
-        pipeline.py
-        job_queue.py
-        retry_manager.py
-        scheduler.py
+    tools/
+        make.mjs                   one-command build: validate → render shots → audio → captions → assemble → QA
+        spec.mjs                   episode validation
+        media.mjs                  FFmpeg helpers, soundtrack, captions (ASS), final QA
+        server.mjs                 local static server for the renderer
+        voice-lines.mjs, sfx-synth.mjs, model-sheet.mjs, location-sheet.mjs,
+        anchors.mjs, contact-sheet.mjs, description.mjs
 
-    integrations/
-        blender/
-        ffmpeg/
-        youtube/
-        mcp/
+    vendor/                        piper/, voices/ (not in Git)
+    output/                        <episode>/<profile>/{work/, manifest.json, report.json, <id>_<profile>.mp4}
+    docs/                          decisions.md, setup notes
+    .hermes/                       Hermes persona and project skills
+```
 
-    quality/
-        video_validator.py
-        audio_validator.py
-        continuity_checker.py
-        render_checker.py
-
-    analytics/
-        youtube_metrics.py
-        performance_reports.py
-
-    database/
-        studio.db
-
-    logs/
-    output/
-    tests/
-    docs/
-
-Adapt the structure when justified, but maintain separation between creative content, reusable assets, engine code and generated output.
+Keep creative content, reusable assets, engine code and generated output separate.
 
 ---
 
-# 7. IMPORTANT ARCHITECTURAL REQUIREMENTS
+# 7. ARCHITECTURAL REQUIREMENTS
 
-## A. Data-driven episode production
+## A. Data-driven episodes
 
-Episode definitions must be independent of the rendering engine.
-
-Codex should produce structured episode specifications.
-
-The renderer should read validated JSON and build scenes.
-
-Never hardcode episode-specific storytelling logic inside the rendering engine.
-
-Define typed data models and JSON validation.
-
-Every episode must support:
-
-- Episode ID.
-- Title.
-- Duration.
-- Characters.
-- Environments.
-- Props.
-- Scenes.
-- Shots.
-- Camera presets.
-- Animation actions.
-- Dialogue.
-- Audio cues.
-- Captions.
-- Transitions.
-- Timing.
+- An episode is `generate.mjs` (authoring code with computed staging maths) producing a validated `episode.json`.
+- The renderer reads `episode.json` and libraries only. **Never put episode-specific story logic in `renderer/engine/`.**
+- Episodes reference locked libraries: `characters: [{id, library, state}]`, `environment: {library, location}`, per-shot `environment` overrides and `characterStates`.
+- Characters are placed by **location anchors** (`node tools/anchors.mjs <location>`), not raw coordinates.
+- Dialogue references pre-generated voice lines by id (`voiceLines` + `dialogue[].line`); text, duration and file come from the manifest.
+- Supported per shot: camera, tracks (`walk`, `run`, `jump`, `clip`, `look`), `effects`, `objects` (animated set pieces), lighting/location state.
 
 ## B. Reusable assets
 
-Build an asset management system.
+Before creating any character, location, prop, clip, effect or sound: search the libraries, reuse where possible, create only when necessary, and register it (library JSON, `assets/registry.json`, `catalogue.json`, `CREDITS.md`). Episodes choose a character **state**; they never override a look.
 
-Before creating a new character, environment or prop:
+## C. Animation
 
-1. Search the existing library.
-2. Verify whether the asset already exists.
-3. Reuse it where appropriate.
-4. Create a new asset only when necessary.
-5. Register every new asset.
+- Procedural base pose (idle/walk/run/jump/talk/react) plus blended clips with fade weights; root motion persists.
+- Deterministic: every frame is a pure function of time. The same spec produces the same pixels.
 
-Maintain consistent character identity.
+## D. Rendering
 
-Characters must not randomly change proportions, clothing, colours or faces between episodes.
-
-## C. Animation system
-
-Build reusable actions for:
-
-- Idle.
-- Walking.
-- Running.
-- Jumping.
-- Turning.
-- Looking around.
-- Talking.
-- Pointing.
-- Sitting.
-- Falling.
-- Fighting.
-- Reacting.
-
-Support camera animation and shot transitions.
-
-Use deterministic timelines so the same episode specification produces repeatable output.
-
-## D. Rendering system
-
-Render each shot separately.
-
-Maintain:
-
-- Render configuration.
-- Output paths.
-- Render status.
-- Frame counts.
-- Render timestamps.
-- Error logs.
-- Retry counts.
-
-Support:
-
-- Preview rendering.
-- Final rendering.
-- Shot-level rerendering.
-- Interrupted-job recovery.
-- Output validation.
-
-Do not rerender successful shots unnecessarily.
+- `tools/make.mjs` renders each shot to `output/<id>/<profile>/work/<shot>.mp4` via a PNG pipe into FFmpeg, then publishes it atomically.
+- A shot's hash covers its spec, shared episode data, referenced libraries, voice manifest, profile and engine source. Unchanged valid shots are skipped.
+- `--shot <id>` re-renders one shot; `--force` re-renders all; failures retry up to `maxShotRetries` and are recorded in `manifest.json`.
 
 ## E. Post-production
 
-FFmpeg should handle:
-
-- Video assembly.
-- Audio mixing.
-- Dialogue.
-- Music.
-- Sound effects.
-- Captions.
-- Encoding.
-- Final output validation.
-
-Maintain a standard export profile.
+FFmpeg handles concat, three-bus mix with ducking, ASS captions burned in, vignette, and the export profile.
 
 ## F. Quality control
 
-Before an episode can be uploaded, validate:
+`validateFinal` (in `tools/media.mjs`) checks: readable file, resolution, 9:16 aspect, 30 fps, H.264 yuv420p, AAC present, duration, frame count, A/V stream-length sync, no black segments ≥ 0.2 s, audio not silent, no clipping, captions in range. The build exits non-zero if any check fails. `report.json` holds QA, per-shot stats and hardware benchmarks.
 
-- Resolution.
-- Aspect ratio.
-- Frame rate.
-- Duration.
-- Audio presence.
-- Audio synchronization.
-- Caption timing.
-- Missing frames.
-- Black frames.
-- Corrupt video.
-- Missing assets.
-- Duplicate output.
-
-Generate a validation report.
+Production grade also requires a **human-eye review**: a contact sheet (`tools/contact-sheet.mjs`) of every shot checked against the staging rules in `docs/decisions.md` (no side-by-side two-shots in 9:16, characters ≥ 4 m from a ~48° lens, nobody running at the lens, no clipping through walls, red = corruption / gold = divine).
 
 ---
 
-# 8. COMPLETE AUTOMATION ROADMAP
+# 8. AUTOMATION ROADMAP AND STATUS
 
-Eventually, the system should support these production stages:
+| Stage | Status |
+|---|---|
+| 1. Trend research | not started |
+| 2. Story development | Ashes of Dharma S1 locked |
+| 3. Storyboard | episode specs authored in `generate.mjs` |
+| 4. Asset production | all S1 characters and locations built |
+| 5. Animation | clip + track system done |
+| 6. Rendering | resumable per-shot renderer done |
+| 7. Audio | voices, SFX, music, mixer done |
+| 8. Editing | FFmpeg assembly + captions done |
+| 9. Thumbnails & metadata | description generator done; thumbnails not started |
+| 10. YouTube upload | not started (official API + OAuth, private first, human approval before public) |
+| 11. Analytics | not started (never auto-edits the bible) |
 
-STAGE 1: TREND RESEARCH
-
-Use legitimate public sources and available YouTube APIs to identify trends and storytelling patterns.
-
-Generate original concepts.
-
-Never copy other creators' scripts or assets.
-
-STAGE 2: STORY DEVELOPMENT
-
-Generate:
-
-- Universe.
-- Characters.
-- World rules.
-- Season arc.
-- Episode ideas.
-- Scripts.
-- Dialogue.
-- Cliffhangers.
-
-Maintain a persistent story bible.
-
-STAGE 3: STORYBOARD
-
-Generate structured shot descriptions, camera instructions, character actions, lighting and sound cues.
-
-STAGE 4: ASSET PRODUCTION
-
-Create and reuse 3D characters, environments, props, rigs and animation actions.
-
-STAGE 5: ANIMATION
-
-Assemble scenes using Blender Python and the reusable animation library.
-
-STAGE 6: RENDERING
-
-Render each shot independently.
-
-Track progress and recover from failures.
-
-STAGE 7: AUDIO
-
-Generate or record narration.
-
-Manage consistent character voices.
-
-Generate captions and mix sound.
-
-STAGE 8: EDITING
-
-Assemble final episodes using FFmpeg.
-
-STAGE 9: THUMBNAILS AND METADATA
-
-Generate thumbnail concepts, titles, descriptions and metadata.
-
-Use original artwork from our rendered scenes.
-
-STAGE 10: YOUTUBE UPLOAD
-
-Implement official YouTube Data API integration.
-
-Use OAuth 2.0.
-
-Support private uploads, verification and scheduling.
-
-Prevent duplicate uploads.
-
-Initially require human approval before public scheduling.
-
-STAGE 11: ANALYTICS
-
-Retrieve available video analytics.
-
-Generate performance reports.
-
-Use insights to improve future storytelling.
-
-Do not automatically modify the established story bible based solely on analytics.
+Season 1: Episode 1 rendered and awaiting creator review; Episodes 2–5 not yet produced.
 
 ---
 
 # 9. ZERO-ADDITIONAL-SPENDING POLICY
 
-This is mandatory.
+Mandatory. Do not subscribe to paid AI services, purchase assets or plugins, use paid APIs, require cloud GPUs, or add mandatory commercial dependencies. Prefer open-source and free tools. If a feature needs a paid service, explain the limitation and propose a free alternative.
 
-Do not:
-
-- Subscribe to paid AI services.
-- Purchase assets.
-- Purchase plugins.
-- Use paid APIs.
-- Require cloud GPU rendering.
-- Introduce mandatory commercial dependencies.
-
-Prefer open-source and free tools.
-
-Use Codex as the already available development assistant.
-
-If a feature requires a paid service, explain the limitation and propose a free alternative.
-
-Respect software licences and commercial-use terms.
+Licences: only CC0, public domain, CC BY 4.0 and CC BY-NC 4.0, each file logged in `assets/audio/CREDITS.md` **before** use. CC BY-NC material (including the l2arctic voices) must be replaced if the channel is ever monetised.
 
 ---
 
 # 10. SECURITY AND RELIABILITY
 
-- Store secrets in environment variables.
-- Never commit OAuth credentials.
-- Never commit API keys.
-- Keep .env out of Git.
-- Restrict filesystem access.
-- Validate all external inputs.
-- Validate generated JSON before execution.
-- Avoid blindly executing AI-generated Python.
-- Use allowlisted Blender operations.
-- Log every production job.
-- Handle exceptions.
-- Support safe retries.
-- Avoid duplicate uploads.
-- Keep backup copies of important source assets.
+- Secrets in environment variables; never commit OAuth credentials, API keys or `.env`.
+- Validate all external input and every generated `episode.json` before rendering.
+- Never blindly execute AI-generated or downloaded code; inspect it first.
+- Log every production job (`manifest.json`, `report.json`); handle exceptions; retry safely.
+- Prevent duplicate uploads; keep backups of source assets.
 
 ---
 
 # 11. DEVELOPMENT PHILOSOPHY
-
-We are building this incrementally.
-
-Do not attempt to implement the entire production studio in one operation.
 
 For every feature:
 
@@ -567,152 +295,35 @@ For every feature:
 2. Explain the implementation.
 3. Identify dependencies.
 4. Implement the smallest working version.
-5. Run relevant tests.
-6. Inspect generated output.
+5. Run the relevant build or check.
+6. Inspect the generated output (contact sheet, report).
 7. Fix errors.
-8. Update documentation.
+8. Update documentation and `docs/decisions.md`.
 
-Never fabricate test results.
-
-Never claim something works without verifying it.
-
-Prefer maintainable, modular code over unnecessary abstractions.
+Never fabricate test results. Never claim something works without verifying it. Prefer maintainable, modular code over unnecessary abstractions.
 
 ---
 
-# 12. IMMEDIATE PRIORITY: SPRINT ZERO
+# 12. EVERYDAY COMMANDS
 
-We are NOT building the entire studio yet.
+```powershell
+npm run preview -- --episode episodes/season-01/episode-001/episode.json
+npm run final -- --episode episodes/season-01/episode-001/episode.json
+npm run check -- --episode <path>               # validate a spec, no GPU
+npm run make -- --episode <path> --shot s03     # re-render one shot
+node episodes/season-01/episode-001/generate.mjs # regenerate a spec
+npm run voices; npm run sfx; npm run sheets; npm run locations
+node tools/contact-sheet.mjs <video.mp4> <out.png> <cols> <t1,t2,...>
+node tools/description.mjs --episode <path> --profile final
+```
 
-Our immediate task is to establish technical feasibility.
-
-## Step 1: Environment audit
-
-Inspect:
-
-- Windows version.
-- Python version.
-- Node.js version.
-- Git.
-- Blender installation.
-- FFmpeg installation.
-- NVIDIA driver.
-- RTX 3050 detection.
-- Available GPU memory.
-- GPU power information, if accessible.
-- Available SSD space.
-- Playwright availability.
-
-Do not assume software is installed.
-
-## Step 2: Architecture proposal
-
-Inspect the environment and propose:
-
-- Compatible Blender version.
-- Compatible Python version.
-- Required dependencies.
-- Blender automation strategy.
-- MCP integration.
-- FFmpeg configuration.
-- Rendering strategy.
-- Hardware optimization.
-
-## Step 3: Install only essential dependencies
-
-Do not download large AI models.
-
-Do not install ComfyUI yet.
-
-Do not install multiple MCP servers.
-
-Do not introduce unnecessary frameworks.
-
-## Step 4: Create the minimal production engine
-
-Build a small working application capable of:
-
-1. Launching Blender through Python.
-2. Creating a simple 3D environment.
-3. Creating an original block-style character using procedural geometry.
-4. Creating a simple character rig or controlled animation.
-5. Animating walking.
-6. Creating camera movement.
-7. Applying cinematic lighting.
-8. Rendering an individual shot.
-9. Capturing output frames.
-10. Using FFmpeg to produce a vertical MP4.
-
-## Step 5: Proof-of-concept requirements
-
-Create a 10–15 second animation.
-
-It should contain:
-
-- One character.
-- One environment.
-- Walking animation.
-- One simple dialogue moment.
-- Camera movement.
-- Atmospheric lighting.
-- A sound effect.
-- A caption.
-- An ending shot.
-
-Use temporary original assets.
-
-Do not finalize the story universe or character identity yet.
-
-## Step 6: Benchmark
-
-Record:
-
-- Scene generation time.
-- Render time.
-- Average frame render time.
-- GPU VRAM usage.
-- Peak RAM usage.
-- GPU temperature where available.
-- Final video file size.
-- Any render errors.
-
-Test both reduced-resolution preview and final-resolution output.
-
-## Step 7: Acceptance criteria
-
-The proof of concept is complete only when:
-
-- Blender generates the scene successfully.
-- Character animation works.
-- Camera animation works.
-- Rendering finishes.
-- FFmpeg produces a valid vertical MP4.
-- Audio and captions are present.
-- Output validation passes.
-- A failed shot can be rerendered independently.
-- The process can be launched through one Python command.
+Sprint Zero (feasibility) is complete: the POC passed every acceptance criterion on this laptop with three.js instead of Blender.
 
 ---
 
-# 13. YOUR FIRST RESPONSE
+# 13. HOW TO WORK HERE
 
-Before changing anything, perform an environment audit.
-
-Then return:
-
-1. Hardware and software report.
-2. Missing dependencies.
-3. Blender compatibility assessment.
-4. Recommended MCP implementation.
-5. Proposed repository structure.
-6. Rendering optimization plan.
-7. Risks and technical limitations.
-8. Step-by-step Sprint Zero implementation plan.
-
-Do not begin large installations or major implementation before presenting the audit and proposed plan.
-
-After presenting the report, wait for my approval.
-
-Our objective is to build a reliable, high-quality, automated animated Shorts production studio that can eventually create and publish an entire original storytelling series.
-
-Think like a production studio architect, not a one-off script generator.
+- Read `docs/decisions.md` and the relevant bible/script before changing anything creative.
+- Ask before changing anything LOCKED, publishing, uploading, or spending.
+- For multi-part jobs, act as the orchestrator in section 5B.
+- Think like a production studio architect, not a one-off script generator.

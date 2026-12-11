@@ -2,6 +2,12 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-11 — Docs match the real stack; orchestrator + parallel subagents
+- `CLAUDE.md` and `AGENTS.md` rewritten for three.js + Node (Blender/Python removed from the production path); `AGENTS.md` is the Codex/Hermes copy and must be kept in sync.
+- New `npm run check -- --episode <path>`: validates a spec without touching the GPU, so parallel workers can verify their work while only the orchestrator renders.
+- Work model: one orchestrator splits a job into units with disjoint file ownership, runs them as parallel subagents, verifies every result, and runs all GPU jobs serially itself.
+- Hermes: new `studio-orchestrator` skill (uses `delegate_task`); `studio-production` v2 adds a production-grade checklist; `episode-spec-authoring` v2 documents the real spec schema. `delegation.max_concurrent_children` set to 3 to protect the free ChatGPT account's usage.
+
 ## 2026-12-02 — Episode 1 produced
 - `episodes/season-01/episode-001/generate.mjs` → `episode.json`: 10 shots, 30 s. Staging maths (beam pivot, facing angles) is computed, not guessed.
 - New engine features: animated set objects per shot (`shot.objects`, e.g. the falling beam and the bell pivot), location anchors for fires, `tools/anchors.mjs`, `tools/contact-sheet.mjs` (frame review) and `tools/description.mjs` (YouTube description with credits taken from the mix; refuses if QA failed).

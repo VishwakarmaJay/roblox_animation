@@ -75,6 +75,9 @@
       "id": "sh01",
       "name": "S1 aerial: the village burns, the bell rings",
       "duration": 5,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 50,
         "keys": [
@@ -82,8 +85,8 @@
             "t": 0,
             "pos": [
               0,
-              30,
-              48
+              24,
+              40
             ],
             "look": [
               0,
@@ -232,14 +235,6 @@
           },
           {
             "t": 3.2,
-            "rot": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 3.35,
             "rot": [
               0.42,
               0,
@@ -496,6 +491,9 @@
       "id": "sh02",
       "name": "S2 the beam falls; Ahan catches and shoves it",
       "duration": 2,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 56,
         "keys": [
@@ -532,9 +530,9 @@
           {
             "action": "place",
             "at": [
-              3.2,
+              2.4,
               0,
-              12.3
+              13.6
             ],
             "facing": 95
           },
@@ -662,8 +660,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 30,
+          "cool": "#b85a21",
+          "light": 12,
           "seed": 201
         },
         {
@@ -690,7 +688,7 @@
           ],
           "t0": 0.8,
           "count": 30,
-          "color": "#ff9a3a",
+          "color": "#ffb347",
           "seed": 203
         },
         {
@@ -711,6 +709,9 @@
       "id": "sh03",
       "name": "S2 close-up: Mira says the village is lost",
       "duration": 1.6,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 48,
         "keys": [
@@ -792,8 +793,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 24,
+          "cool": "#b85a21",
+          "light": 10,
           "seed": 301
         },
         {
@@ -808,7 +809,7 @@
           "size": 1.5,
           "count": 20,
           "color": "#5a4a42",
-          "opacity": 0.38,
+          "opacity": 0.28,
           "seed": 302
         }
       ]
@@ -817,6 +818,9 @@
       "id": "sh03b",
       "name": "S2 close-up: Ahan promises to stand",
       "duration": 2.4,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 48,
         "keys": [
@@ -897,8 +901,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 24,
+          "cool": "#b85a21",
+          "light": 10,
           "seed": 303
         },
         {
@@ -913,7 +917,7 @@
           "size": 1.5,
           "count": 20,
           "color": "#5a4a42",
-          "opacity": 0.38,
+          "opacity": 0.28,
           "seed": 304
         }
       ]
@@ -922,6 +926,9 @@
       "id": "sh04",
       "name": "S3 Dantak emerges from the smoke; push in to his sigil",
       "duration": 5.4,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 52,
         "keys": [
@@ -947,20 +954,20 @@
             ],
             "look": [
               1,
-              2.4,
+              1.4,
               8.2
             ]
           },
           {
             "t": 5.4,
             "pos": [
-              2.2,
-              1.75,
-              9.55
+              3.3,
+              2.1,
+              12.8
             ],
             "look": [
               1.2,
-              1.75,
+              1,
               8.6
             ]
           }
@@ -1099,8 +1106,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 25,
+          "cool": "#b85a21",
+          "light": 10,
           "seed": 403
         }
       ]
@@ -1109,6 +1116,9 @@
       "id": "sh05",
       "name": "S3 Ahan: \"Then erase me first!\"",
       "duration": 1.6,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 40,
         "keys": [
@@ -1172,8 +1182,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 25,
+          "cool": "#b85a21",
+          "light": 10,
           "seed": 501
         }
       ]
@@ -1182,19 +1192,22 @@
       "id": "sh06",
       "name": "S4 Ahan attacks; Dantak blocks and throws him into the wall",
       "duration": 3.4,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
-        "fov": 70,
+        "fov": 52,
         "keys": [
           {
             "t": 0,
             "pos": [
               0.4,
               2.3,
-              9.4
+              12.4
             ],
             "look": [
               -1.9,
-              1,
+              1.25,
               4
             ]
           },
@@ -1203,11 +1216,11 @@
             "pos": [
               -0.4,
               2.1,
-              8.8
+              12
             ],
             "look": [
               -3,
-              1,
+              1.25,
               4
             ]
           }
@@ -1311,8 +1324,8 @@
           "size": 0.4,
           "gain": 1.15,
           "hot": "#ffb347",
-          "cool": "#e0300a",
-          "light": 25,
+          "cool": "#b85a21",
+          "light": 10,
           "seed": 604
         }
       ]
@@ -1321,6 +1334,9 @@
       "id": "sh07",
       "name": "S4 close: Ahan slumped against the wall; Mira rushes in",
       "duration": 2.6,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 48,
         "keys": [
@@ -1329,7 +1345,7 @@
             "pos": [
               -1.9,
               1.35,
-              8.1
+              8.8
             ],
             "look": [
               -5.5,
@@ -1340,9 +1356,9 @@
           {
             "t": 2.6,
             "pos": [
-              -2.3,
-              1.35,
-              7.7
+              -2.6,
+              1.5,
+              8.5
             ],
             "look": [
               -5.6,
@@ -1394,21 +1410,21 @@
           {
             "action": "run",
             "from": [
-              -3.4,
+              -7.2,
               0,
-              9.6
+              6.8
             ],
             "to": [
-              -5.25,
+              -5.2,
               0,
-              3.15
+              3
             ],
             "start": 0.2,
             "end": 1.5
           },
           {
             "action": "turn",
-            "to": -32.9,
+            "to": 65.6,
             "start": 1.45,
             "end": 1.8
           },
@@ -1438,120 +1454,12 @@
       ]
     },
     {
-      "id": "sh08",
-      "name": "S5 the bell rings again by itself; ash flows up to it",
-      "duration": 2,
-      "camera": {
-        "fov": 46,
-        "keys": [
-          {
-            "t": 0,
-            "pos": [
-              -6.9,
-              1.1,
-              -17.8
-            ],
-            "look": [
-              -5.2,
-              5,
-              -25.2
-            ]
-          },
-          {
-            "t": 2,
-            "pos": [
-              -6.6,
-              1.6,
-              -19.2
-            ],
-            "look": [
-              -5.2,
-              5.7,
-              -25.4
-            ]
-          }
-        ]
-      },
-      "objects": {
-        "bellPivot": [
-          {
-            "t": 0,
-            "rot": [
-              0,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 0.12,
-            "rot": [
-              0.45,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 0.6,
-            "rot": [
-              -0.32,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 1.1,
-            "rot": [
-              0.24,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 1.6,
-            "rot": [
-              -0.16,
-              0,
-              0
-            ]
-          },
-          {
-            "t": 2,
-            "rot": [
-              0.1,
-              0,
-              0
-            ]
-          }
-        ]
-      },
-      "effects": [
-        {
-          "type": "flow",
-          "from": [
-            -9,
-            0,
-            -18,
-            9,
-            2.5,
-            -2
-          ],
-          "target": [
-            -5.2,
-            4.8,
-            -25.4
-          ],
-          "count": 300,
-          "size": 0.09,
-          "swirl": 1.8,
-          "life": 2.6,
-          "seed": 801
-        }
-      ]
-    },
-    {
       "id": "sh09",
       "name": "S5 Mira: \"The temple is calling...\"",
       "duration": 1.8,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
         "fov": 44,
         "keys": [
@@ -1617,8 +1525,8 @@
             4.8,
             -25.4
           ],
-          "count": 300,
-          "size": 0.09,
+          "count": 450,
+          "size": 0.14,
           "swirl": 1.8,
           "life": 2.6,
           "seed": 901
@@ -1626,16 +1534,133 @@
       ]
     },
     {
-      "id": "sh10",
-      "name": "S5 wide: Dantak stares at the bell; Mira hauls Ahan up the steps",
-      "duration": 2.2,
+      "id": "sh08",
+      "name": "S5 the bell rings again by itself; ash flows up to it",
+      "duration": 2,
+      "environment": {
+        "fogDensity": 0.006
+      },
       "camera": {
-        "fov": 52,
+        "fov": 46,
         "keys": [
           {
             "t": 0,
             "pos": [
-              3.3,
+              -6.9,
+              1.1,
+              -17.8
+            ],
+            "look": [
+              -5.2,
+              5,
+              -25.2
+            ]
+          },
+          {
+            "t": 2,
+            "pos": [
+              -6.6,
+              1.6,
+              -19.2
+            ],
+            "look": [
+              -5.2,
+              5.7,
+              -25.4
+            ]
+          }
+        ]
+      },
+      "objects": {
+        "bellPivot": [
+          {
+            "t": 0,
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": 0.05,
+            "rot": [
+              0.45,
+              0,
+              0
+            ]
+          },
+          {
+            "t": 0.6,
+            "rot": [
+              -0.32,
+              0,
+              0
+            ]
+          },
+          {
+            "t": 1.1,
+            "rot": [
+              0.24,
+              0,
+              0
+            ]
+          },
+          {
+            "t": 1.6,
+            "rot": [
+              -0.16,
+              0,
+              0
+            ]
+          },
+          {
+            "t": 2,
+            "rot": [
+              0.1,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "flow",
+          "from": [
+            -9,
+            0,
+            -18,
+            9,
+            2.5,
+            -2
+          ],
+          "target": [
+            -5.2,
+            4.8,
+            -25.4
+          ],
+          "count": 450,
+          "size": 0.14,
+          "swirl": 1.8,
+          "life": 2.6,
+          "seed": 801
+        }
+      ]
+    },
+    {
+      "id": "sh10",
+      "name": "S5 wide: Dantak stares at the bell; Mira hauls Ahan up the steps",
+      "duration": 2.2,
+      "environment": {
+        "fogDensity": 0.006
+      },
+      "camera": {
+        "fov": 70,
+        "keys": [
+          {
+            "t": 0,
+            "pos": [
+              -1.2,
               2.2,
               -9.6
             ],
@@ -1648,9 +1673,9 @@
           {
             "t": 2.2,
             "pos": [
-              3,
-              2.3,
-              -10.4
+              -1.2,
+              2.5,
+              -10.5
             ],
             "look": [
               -1.3,
@@ -1665,7 +1690,7 @@
           {
             "action": "place",
             "at": [
-              0.6,
+              0,
               0,
               -14.4
             ],
@@ -1692,12 +1717,12 @@
               -19.4
             ],
             "to": [
-              -1.4,
+              -2.3,
               1.6,
               -24.4
             ],
             "start": 0,
-            "end": 2.2,
+            "end": 1.2,
             "backward": true
           },
           {
@@ -1715,12 +1740,12 @@
               -18.5
             ],
             "to": [
-              -1.3,
+              -0.7,
               1.6,
               -23.5
             ],
             "start": 0,
-            "end": 2.2
+            "end": 1.2
           },
           {
             "action": "clip",
@@ -1781,8 +1806,8 @@
             4.8,
             -25.4
           ],
-          "count": 300,
-          "size": 0.09,
+          "count": 450,
+          "size": 0.14,
           "swirl": 1.8,
           "life": 2.6,
           "seed": 1001
@@ -1845,7 +1870,7 @@
     },
     {
       "shot": "sh10",
-      "start": 0.15,
+      "start": 1.2,
       "end": 2.2,
       "style": "endcard",
       "text": "SOMETHING HAS AWAKENED..."
@@ -1863,22 +1888,55 @@
       "fadeOut": 1.2
     },
     {
-      "cue": "music_battle",
+      "cue": "music_battle_pre_l5",
       "type": "music",
       "track": "battle",
       "offset": 18,
       "start": 17.8,
-      "end": 24.4,
+      "end": 23.95,
       "volume": 0.5,
       "fadeIn": 0.4,
+      "fadeOut": 0.001
+    },
+    {
+      "cue": "music_battle_l5_dip",
+      "type": "music",
+      "track": "battle",
+      "offset": 24.15,
+      "start": 23.95,
+      "end": 25.4,
+      "volume": 0.39716411736214075,
+      "fadeIn": 0.001,
+      "fadeOut": 0.001
+    },
+    {
+      "cue": "music_battle_l5_dip_fade",
+      "type": "music",
+      "track": "battle",
+      "offset": 25.599999999999998,
+      "start": 25.4,
+      "end": 25.916999999999998,
+      "volume": 0.39716411736214075,
+      "fadeIn": 0.001,
       "fadeOut": 0.8
+    },
+    {
+      "cue": "music_battle_post_l5",
+      "type": "music",
+      "track": "battle",
+      "offset": 26.116999999999997,
+      "start": 25.916999999999998,
+      "end": 26.2,
+      "volume": 0.17687500000000078,
+      "fadeIn": 0.001,
+      "fadeOut": 0.28300000000000125
     },
     {
       "cue": "music_wonder",
       "type": "music",
       "track": "wonder",
       "offset": 6,
-      "start": 24,
+      "start": 25.8,
       "end": 30,
       "volume": 0.5,
       "fadeIn": 0.8,
@@ -1889,7 +1947,7 @@
       "type": "sample",
       "file": "assets/audio/sfx/synth/wind_strong.wav",
       "start": 0,
-      "end": 24.05,
+      "end": 25.85,
       "loop": true,
       "volume": 0.35,
       "fadeOut": 0.12
@@ -1899,7 +1957,7 @@
       "type": "sample",
       "file": "assets/audio/sfx/synth/fire_crackle.wav",
       "start": 0,
-      "end": 24,
+      "end": 25.8,
       "loop": true,
       "volume": 0.32,
       "fadeOut": 0.3
@@ -2168,16 +2226,16 @@
     },
     {
       "from": "sh07",
-      "to": "sh08",
-      "type": "cut"
-    },
-    {
-      "from": "sh08",
       "to": "sh09",
       "type": "cut"
     },
     {
       "from": "sh09",
+      "to": "sh08",
+      "type": "cut"
+    },
+    {
+      "from": "sh08",
       "to": "sh10",
       "type": "cut"
     }

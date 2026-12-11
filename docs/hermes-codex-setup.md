@@ -47,6 +47,11 @@ Project-owned guidance is under `.hermes/`:
 - [`studio-orchestrator`](../.hermes/skills/studio-orchestrator/SKILL.md) — one orchestrator splits a job, runs subagents in parallel with `delegate_task`, verifies, and runs GPU work serially.
 - [`studio-production`](../.hermes/skills/studio-production/SKILL.md) — spec-to-final workflow with a production-grade checklist (three.js + Node pipeline).
 - [`episode-spec-authoring`](../.hermes/skills/episode-spec-authoring/SKILL.md) — the real episode spec schema, anchors, voice lines and `npm run check`.
+- [`shorts-script-writer`](../.hermes/skills/shorts-script-writer/SKILL.md) — 45–60 s scripts with a speech budget, exchanges, canon checks; always drafts for approval.
+- [`shot-director`](../.hermes/skills/shot-director/SKILL.md) — script → 9:16 shot table (coverage, blocking, lenses, moves, cutting).
+- [`character-animation`](../.hermes/skills/character-animation/SKILL.md) — performance with the clip/track system; lists engine requests (expressions).
+- [`dialogue-timing`](../.hermes/skills/dialogue-timing/SKILL.md) — line placement, pauses, L/J cuts, captions, voice-over-bed measurement.
+- [`voice-recording`](../.hermes/skills/voice-recording/SKILL.md) — free human voices: casting, consent, recording kit, `tools/voice-takes.mjs`.
 
 Models: the orchestrator runs on `gpt-6-luna` (`model.default`); every subagent runs on `gpt-5.6-luna` (`delegation.model`).
 

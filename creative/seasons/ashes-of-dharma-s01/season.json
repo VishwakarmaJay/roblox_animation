@@ -5,7 +5,7 @@
   "status": "locked",
   "lockedOn": "2026-12-01",
   "usage": "non-commercial",
-  "format": { "width": 1080, "height": 1920, "fps": 30, "episodeSeconds": 30 },
+  "format": { "width": 1080, "height": 1920, "fps": 30, "episodeSeconds": [45, 60], "dialogueCoverage": [0.45, 0.6], "voices": "human recordings (Piper TTS = scratch only)" },
   "episodes": [
     { "number": 1, "id": "aod-s01e01", "title": "The Last Bell", "locations": ["vayugram_burning"], "status": "final-rendered", "episodeFile": "episodes/season-01/episode-001/episode.json", "output": "output/aod-s01e01/final/aod-s01e01_final.mp4" },
     { "number": 2, "id": "aod-s01e02", "title": "The King's Harvest", "locations": ["vayugram_temple", "temple_chamber"], "status": "script" },
@@ -13,5 +13,5 @@
     { "number": 4, "id": "aod-s01e04", "title": "The Flame Within", "locations": ["forgotten_shrine", "escape_passage"], "status": "script" },
     { "number": 5, "id": "aod-s01e05", "title": "A World Left to Save", "locations": ["vardhan_fortress", "prophecy_chamber", "the_deep"], "status": "script" }
   ],
-  "script": { "production": "script.md", "version": "1.1", "original": "script-original.md", "notes": "script-notes.md" }
+  "script": { "production": "script.md", "version": "1.1", "draft": "script-v2.md", "draftVersion": "2.0 (awaiting approval)", "original": "script-original.md", "notes": "script-notes.md" }
 }

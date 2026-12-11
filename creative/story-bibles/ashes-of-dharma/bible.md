@@ -2,7 +2,7 @@
 
 **Status:** LOCKED as Season 1 (approved by the creator on 2026-12-01).
 **Production script:** [script.md](../../seasons/ashes-of-dharma-s01/script.md) (v1.1). The creator's original is kept unchanged in [script-original.md](../../seasons/ashes-of-dharma-s01/script-original.md).
-**Format:** 5 episodes × 30 s, vertical 9:16 Shorts, English, block-style 3D.
+**Format:** 5 episodes × 45–60 s (changed from 30 s on 2026-12-11), vertical 9:16 Shorts, English, block-style 3D.
 **Use:** non-commercial. This matters for licensing (see [Audio and voice sources](#audio-and-voice-sources)).
 
 Changing anything marked **LOCKED** needs the creator's approval. Analytics alone must never change this bible.
@@ -88,9 +88,11 @@ All place names are fictional. No real temple, kingdom or dynasty is depicted.
 - Temples are sacred places of power. No destruction of deity imagery on screen.
 - No real-world religious or political group is portrayed as the corruption.
 
-## 6. Voices (Piper, offline)
+## 6. Voices
 
-**LOCKED** by the creator on 2026-12-01. Exact settings are in [characters.json](characters.json).
+**Releases use human recordings** (creator decision, 2026-12-11): free performers with written consent, imported with `tools/voice-takes.mjs`. Casting notes are in `voice.human` in [characters.json](characters.json).
+
+The Piper voices below were LOCKED on 2026-12-01 and are now **scratch voices** for timing and animatics only.
 
 | Character | Voice | Processing |
 |---|---|---|

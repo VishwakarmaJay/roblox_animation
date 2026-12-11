@@ -71,6 +71,12 @@ export function validateEpisode(ep) {
     }
   });
   if (total < 1 || total > 60) err('$.shots', `total duration ${total}s outside 1-60 s (Shorts limit)`);
+  // Season episodes declare their format (season.json format.episodeSeconds, e.g. [45, 60]); tests and POCs omit it.
+  if (ep.durationRange) {
+    const [lo, hi] = ep.durationRange;
+    if (!(isNum(lo) && isNum(hi) && lo <= hi)) err('$.durationRange', '[min, max] seconds required');
+    else if (total < lo - 1e-6 || total > hi + 1e-6) err('$.shots', `total duration ${+total.toFixed(3)}s outside the season format ${lo}-${hi} s`);
+  }
 
   const inShot = (item, P) => {
     const s = shotById.get(item.shot);

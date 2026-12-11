@@ -39,7 +39,9 @@ Use for any job with two or more independent parts: producing an episode or seve
 
 | Job | Parallel units (wave 1) | Orchestrator does after |
 |---|---|---|
-| Produce episodes 2–5 | one spec author per episode | render previews one by one, review, finals |
+| New/denser script | script writer (draft) → creator approval | promote draft, `dialogue.json`, scratch voices, recording kit |
+| Produce an episode | director (shot table) → spec author → (you) preview → reviewers | fixes, human takes import, re-time, final |
+| Produce episodes 2–5 | one director+spec author per episode (sequential within an episode, parallel across episodes) | render previews one by one, review, finals |
 | Production-grade review of a cut | one reviewer each for story/timing, framing, look/continuity, sound (read-only, using the contact sheet and `report.json`) | merge findings into one fix list, dispatch fix wave |
 | New location(s) | one builder per location file | `npm run locations -- --only <id>`, review sheet |
 | Audio pass | dialogue checker, SFX cue mapper, music/credits checker | rebuild soundtrack via `npm run make` |
@@ -55,8 +57,10 @@ Name the skills in each child's `context` so it loads them. Installed hub skills
 
 | Role | Project skill | Hub skills |
 |---|---|---|
-| Spec author / storyboard | `episode-spec-authoring` | `video-directing`, `camera-cinematography` (lens and framing ideas only; it is written for Blender) |
-| Script / dialogue doctor | — | `sw-dialogue`, `sw-scene-craft`, `sw-story-structure`, `sw-character-conflict` (reply in English; LOCKED script changes need creator approval) |
+| Script writer | `shorts-script-writer` | `sw-dialogue`, `sw-scene-craft`, `sw-story-structure`, `sw-character-conflict` (reply in English) |
+| Director / shot list | `shot-director` | `video-directing`, `camera-cinematography` (lens ideas only; it is written for Blender) |
+| Spec author | `episode-spec-authoring`, `character-animation`, `dialogue-timing` | — |
+| Voice producer | `voice-recording`, `dialogue-timing` | `ffmpeg` |
 | Engine / location builder | `studio-production` | `threejs-3d` (never fetch decoders from a CDN at render time) |
 | Audio / assembly | `studio-production` | `ffmpeg` |
 | Titles, end cards, thumbnails (optional) | — | `hyperframes`: ask the creator before installing its global CLI or running `scripts/setup.sh` |

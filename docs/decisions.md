@@ -2,6 +2,14 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-11 — 45–60 s episodes, human voices, dialogue-priority mix
+- Creator decision: episodes are 45–60 s. `season.json` `format.episodeSeconds: [45, 60]`; episodes copy it to `durationRange`, which `tools/spec.mjs` enforces. `npm run check` and `report.json` now show dialogue coverage (target 45–60%).
+- Review of Ep 1 (30 s): 5 lines = 34% of runtime, no introductions, weak hook. Script v2.0 drafted (`script-v2.md`, 54–58 s episodes, 12–14 lines each, ~52–59% speech estimated); v1.1 stays LOCKED until approval.
+- Voices were present but buried: measured voice-over-bed was 0.6 dB (Dantak) to 6.4 dB, because only music was ducked. The mixer now compresses and lifts the voice bus and side-chain ducks both music and the sfx/ambience bus. Re-measured on Ep 1: 13–16 dB over the bed, same overall loudness (-17.9 dB mean, -3.0 dB peak).
+- Creator decision: no AI voices in releases. `tools/voice-takes.mjs` imports human takes (consent-gated via `actors.json`), writes a recording kit and status; Piper lines are labelled scratch and are never overwritten over a human take; `tools/description.mjs` refuses a release description while scratch lines remain and credits actors.
+- Hermes skills added: `shorts-script-writer`, `shot-director`, `character-animation`, `dialogue-timing`, `voice-recording`. Known engine gap for performance: no facial expression track yet.
+- Editing `characters.json` (casting notes) changes every Ep 1 shot hash, so the next Ep 1 build re-renders all shots; it is being remade for 45–60 s anyway.
+
 ## 2026-12-11 — Hermes models and hub skills
 - Orchestrator on `gpt-6-luna`, subagents on `gpt-5.6-luna` (free ChatGPT account).
 - 9 third-party skills installed after inspection (directing, cinematography, screenwriting, FFmpeg, three.js, optional HyperFrames); 3 rejected for paid dependencies or overlap. List and reasons: `docs/hermes-codex-setup.md`. Project skills and the bible override them.

@@ -36,6 +36,23 @@ export async function countFrames(file) {
   } catch { return 0; }
 }
 
+// Mouth-movement envelope for lip sync: RMS at 30 fps from 8 kHz mono PCM, normalised to 0..1 with a soft knee.
+export async function envelope(file) {
+  const pcm = await new Promise((resolve, reject) => {
+    const p = spawn(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { windowsHide: true });
+    const chunks = []; p.stdout.on('data', (d) => chunks.push(d)); p.on('close', (c) => (c === 0 ? resolve(Buffer.concat(chunks)) : reject(new Error('pcm decode failed'))));
+  });
+  const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.length / 2));
+  const per = Math.round(8000 / 30), env = [];
+  for (let i = 0; i < samples.length; i += per) {
+    let s = 0; const n = Math.min(per, samples.length - i);
+    for (let k = 0; k < n; k++) s += samples[i + k] * samples[i + k];
+    env.push(Math.sqrt(s / Math.max(1, n)) / 32768);
+  }
+  const peak = Math.max(...env, 1e-6);
+  return env.map((v) => +Math.min(1, Math.pow(v / peak, 0.7) * 1.1).toFixed(3));
+}
+
 // Offline Windows SAPI text-to-speech. Text goes via env var to avoid shell escaping.
 export async function synthSpeech(text, voice, outFile) {
   const script = `Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;` +
@@ -155,10 +172,18 @@ export async function buildSoundtrack(ep, workDir, total) {
     if (!n) continue;
     graph.push(`${ins}amix=inputs=${n}:normalize=0:duration=longest[${name}]`); parts.push(name);
   }
-  if (parts.includes('music') && parts.includes('dialogue')) {
-    graph.push('[dialogue]asplit=2[dlg][key]', '[music][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[musicd]');
+  // Dialogue priority: music AND the sfx/ambience bus are side-chain ducked under the voice bus, and the voice bus is
+  // lifted and evened out, so lines sit ~10 dB over the bed (measured: before this, some lines were <1 dB over it).
+  const final = parts.map((p) => `[${p}]`);
+  if (parts.includes('dialogue')) {
+    const ducked = parts.filter((p) => p !== 'dialogue');
+    graph.push(`[dialogue]acompressor=threshold=0.1:ratio=3:attack=5:release=120:makeup=2.4,asplit=${ducked.length + 1}[dlg]${ducked.map((p) => `[key_${p}]`).join('')}`);
+    for (const p of ducked) {
+      const opts = p === 'music' ? 'threshold=0.015:ratio=10:attack=20:release=450' : 'threshold=0.015:ratio=5:attack=10:release=300';
+      graph.push(`[${p}][key_${p}]sidechaincompress=${opts}[${p}d]`);
+    }
+    for (let i = 0; i < final.length; i++) final[i] = parts[i] === 'dialogue' ? '[dlg]' : `[${parts[i]}d]`;
   }
-  const final = parts.map((p) => (p === 'dialogue' && parts.includes('music') ? '[dlg]' : p === 'music' && parts.includes('dialogue') ? '[musicd]' : `[${p}]`));
   graph.push(`${final.join('')}amix=inputs=${final.length}:normalize=0:duration=longest,` +
     `atrim=0:${total},afade=t=in:d=0.3,afade=t=out:st=${total - 0.6}:d=0.6,alimiter=limit=0.89,aformat=channel_layouts=stereo[out]`);
   const graphFile = path.join(workDir, 'audio_graph.txt');

@@ -62,6 +62,7 @@ Installed and used by the pipeline:
 ### Output standard
 
 - 1080 × 1920, 9:16, 30 FPS, MP4, H.264 `yuv420p`, AAC 48 kHz 192 kbps, `+faststart`.
+- Episode length **45–60 s** (season.json `format.episodeSeconds`, enforced through each episode's `durationRange`). Dialogue should cover about 45–60% of the runtime.
 
 ---
 
@@ -118,9 +119,9 @@ The overall quality should feel like a professionally directed animated game-wor
 
 ### Audio
 
-- Piper TTS (offline) in locked character voices, with lip-sync envelopes.
+- **Character voices are human recordings** (free: creator, friends, volunteers with written consent), imported with `tools/voice-takes.mjs` (clean-up, loudness, lip-sync envelope). Piper TTS (offline) produces **scratch** lines for timing only; `tools/description.mjs` refuses a release description while scratch lines remain.
 - FFmpeg-synthesised SFX (`npm run sfx`), Kenney CC0 packs, incompetech CC BY music via `assets/audio/catalogue.json`.
-- Three-bus mixer (sfx, dialogue, music) with side-chain ducking.
+- Three-bus mixer (sfx, dialogue, music): the voice bus is compressed and lifted, and both music and sfx/ambience are side-chain ducked under it (target: every line ≥10 dB over the bed).
 
 ### Publishing (not yet built)
 
@@ -197,7 +198,8 @@ roblox-animation-studio/
         spec.mjs                   episode validation
         media.mjs                  FFmpeg helpers, soundtrack, captions (ASS), final QA
         server.mjs                 local static server for the renderer
-        voice-lines.mjs, sfx-synth.mjs, model-sheet.mjs, location-sheet.mjs,
+        voice-takes.mjs (human recordings, recording kit), voice-lines.mjs (scratch TTS),
+        sfx-synth.mjs, model-sheet.mjs, location-sheet.mjs,
         anchors.mjs, contact-sheet.mjs, description.mjs
 
     vendor/                        piper/, voices/ (not in Git)
@@ -258,13 +260,13 @@ Production grade also requires a **human-eye review**: a contact sheet (`tools/c
 | 4. Asset production | all S1 characters and locations built |
 | 5. Animation | clip + track system done |
 | 6. Rendering | resumable per-shot renderer done |
-| 7. Audio | voices, SFX, music, mixer done |
+| 7. Audio | SFX, music, dialogue-priority mixer done; human voice import done, recordings pending (scratch TTS until then) |
 | 8. Editing | FFmpeg assembly + captions done |
 | 9. Thumbnails & metadata | description generator done; thumbnails not started |
 | 10. YouTube upload | not started (official API + OAuth, private first, human approval before public) |
 | 11. Analytics | not started (never auto-edits the bible) |
 
-Season 1: Episode 1 rendered and awaiting creator review; Episodes 2–5 not yet produced.
+Season 1: moving to 45–60 s episodes. Script v2.0 draft (`creative/seasons/ashes-of-dharma-s01/script-v2.md`) awaits approval; Episode 1 (30 s, v1.1) must be remade to the new format; Episodes 2–5 not yet produced.
 
 ---
 
@@ -311,7 +313,8 @@ npm run final -- --episode episodes/season-01/episode-001/episode.json
 npm run check -- --episode <path>               # validate a spec, no GPU
 npm run make -- --episode <path> --shot s03     # re-render one shot
 node episodes/season-01/episode-001/generate.mjs # regenerate a spec
-npm run voices; npm run sfx; npm run sheets; npm run locations
+node tools/voice-takes.mjs --kit | --status | (import)  # human voices
+npm run voices; npm run sfx; npm run sheets; npm run locations   # voices = scratch TTS
 node tools/contact-sheet.mjs <video.mp4> <out.png> <cols> <t1,t2,...>
 node tools/description.mjs --episode <path> --profile final
 ```

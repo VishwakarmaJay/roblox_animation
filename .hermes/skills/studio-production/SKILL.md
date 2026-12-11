@@ -30,12 +30,13 @@ Use when producing, re-rendering, fixing or reviewing an episode, or changing re
 3. **Preview**: `npm run make -- --episode <path>` (preview profile). Only one render job on the GPU at a time.
 4. **Look**: build a contact sheet with at least 3 frames per shot, open it, and review it against the production-grade checklist below. Fix specs and re-render only the failing shots with `--shot`.
 5. **Final**: `npm run final -- --episode <path>`. It must exit 0 (every QA check PASS).
-6. **Report**: from `report.json`, quote QA results, shot timings, peak VRAM, GPU temperature and file size. Generate the description. Do not upload.
+6. **Report**: from `report.json`, quote QA results, dialogue coverage, shot timings, peak VRAM, GPU temperature and file size. Generate the description (it refuses while scratch voices remain). Do not upload.
 
 ## Production-grade checklist
 
 Story and timing
-- The first second is the most striking image. Every scene matches the locked script timing; total duration is exact.
+- Runtime 45–60 s (season format; the validator enforces `durationRange`). The first second is the most striking image. Every scene matches the approved script timing.
+- Dialogue coverage within the season target (45–60%, printed by `npm run check`); exchanges, not monologues (`shorts-script-writer`, `dialogue-timing`).
 - Every line has room: a reaction beat before or after, and no two lines overlapping.
 - The final shot lands the cliffhanger and holds for at least 0.5 s.
 
@@ -51,7 +52,8 @@ Look
 - Night scenes still readable: subject separated from background by rim, fire or effect light.
 
 Sound
-- Dialogue intelligible over music (ducking working), no clipping, no silent gaps unless intentional.
+- Every line ≥10 dB over the bed (measure as in `dialogue-timing`); no clipping, no silent gaps unless intentional.
+- Release voices are human takes only (`voice-recording`); `node tools/voice-takes.mjs --status` shows no scratch lines for the episode.
 - Every scripted SFX cue present and in sync with its visual hit.
 - Every third-party sound logged in `assets/audio/CREDITS.md`; credits appear in the description.
 

@@ -24,17 +24,17 @@ Use when creating or editing an episode's `generate.mjs` / `episode.json`, shot 
 
 ## Spec essentials (enforced by the validator)
 
-- Top level: `id` (lowercase-dashed), `title`, `fps: 30`, arrays `characters`, `props`, `shots`, `dialogue`, `captions`, `audio`; `environment` as `{library, location}` (or a `preset`).
+- Top level: `id` (lowercase-dashed), `title`, `fps: 30`, `durationRange` copied from season.json `format.episodeSeconds` (currently `[45, 60]`; the validator enforces it), arrays `characters`, `props`, `shots`, `dialogue`, `captions`, `audio`; `environment` as `{library, location}` (or a `preset`).
 - Characters from the locked library: `{id, library, state}`. Never override a look; pick the bible's state for this episode.
 - Shot: unique `id`, `duration` (0–30 s, total 1–60 s), `camera.keys[] {t, pos, look}`, `camera.fov` 10–100.
 - Character tracks: `place`, `walk`, `run`, `jump` (need `from`, `to`, `start < end`), `clip` (known clip name + `start`), `turn`, `talk`, `look`, `react`. Nothing may end after the shot.
 - Effects: `fire, smoke, flow, stream, burst, aura, chain, sparks, debris, lightning`, placed `at` or `attach: {character, part}`.
-- Dialogue: `{shot, line, start}` referencing a voice-line id; duration, text and file come from the manifest.
+- Dialogue: `{shot, line, start}` referencing a voice-line id; duration, text and file come from the manifest. Place lines with the `dialogue-timing` skill; `npm run check` prints coverage (season target 45–60%).
 - Captions: style `hook`, `dialogue` or `endcard`. Audio types: `wind, footsteps, electric_crackle, sting, drone, sample, music, sfx` (ask for catalogue purposes, not files).
 
 ## Procedure
 
-1. Read the episode's script section, the bible's continuity states and `docs/decisions.md` staging rules.
+1. Read the episode's script section, the `shot-director` shot table for it, the bible's continuity states and `docs/decisions.md` staging rules. Follow `character-animation` for tracks.
 2. Get anchors for each location used: `node tools/anchors.mjs <location-id>`. Place characters by anchor, then offset.
 3. Write `generate.mjs` so staging is computed (facing angles, distances to camera, pivot arcs), not guessed. Keep scene timings equal to the script.
 4. Run `node <generate.mjs>` then `npm run check -- --episode <episode.json>`. Fix every error.

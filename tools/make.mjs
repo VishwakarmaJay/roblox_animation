@@ -128,6 +128,9 @@ async function main() {
   const total = v.totalDuration, totalFrames = ep.shots.reduce((n, s) => n + Math.round(s.duration * ep.fps), 0);
   if (onlyShot && !ep.shots.some((s) => s.id === onlyShot)) throw new Error(`No shot "${onlyShot}"`);
   log(`Episode ${ep.id} "${ep.title}" — ${ep.shots.length} shots, ${total}s, profile=${profileName} ${profile.width}x${profile.height}`);
+  const spoken = ep.dialogue.reduce((n, d) => n + (Number.isFinite(d.end - d.start) ? d.end - d.start : 0), 0);
+  const coverage = +(spoken / total).toFixed(3);
+  log(`  dialogue: ${ep.dialogue.length} lines, ${spoken.toFixed(1)}s spoken = ${(coverage * 100).toFixed(0)}% of runtime`);
   if (flag('check')) { log(`Spec valid (${totalFrames} frames, ${ep.dialogue?.length ?? 0} dialogue entries). --check: nothing rendered.`); process.exit(0); }
 
   const outDir = path.join(ROOT, 'output', ep.id, profileName);
@@ -240,6 +243,7 @@ async function main() {
       gpuMemMiB: stats(hw.gpuMem), gpuTempC: stats(hw.gpuTemp), gpuUtilPct: stats(hw.gpuUtil),
       systemRamUsedMiB: stats(hw.ramUsed.map(Math.round)), fileSizeBytes: qa.sizeBytes,
     },
+    dialogue: { lines: ep.dialogue.length, spokenSec: +spoken.toFixed(2), coverage },
     audioCues: audio.cues, captions, qa,
   };
   fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));

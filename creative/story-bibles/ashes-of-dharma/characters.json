@@ -30,7 +30,8 @@
         "ep4": ["torn_right_sleeve", "corruption_mark_spreading"],
         "ep5": ["torn_right_sleeve", "corruption_mark_spreading", "sword_golden_flame"]
       },
-      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "ASI", "speakerId": 10, "lengthScale": 1.0, "filters": null }
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "ASI", "speakerId": 10, "lengthScale": 1.0, "filters": null, "role": "scratch (timing only)",
+        "human": { "status": "casting", "casting": "Young adult man (20s). Warm, grounded, protective; clipped and fast when angry. Light Indian English accent welcome.", "filters": null } }
     },
     {
       "id": "mira",
@@ -50,7 +51,8 @@
       },
       "accessories": ["hair_long_braid", "lashes", "long_tunic", "maroon_shawl", "copper_jewellery", "copper_token"],
       "states": { "default": [], "token_glow": ["token_glow"] },
-      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "TNI", "speakerId": 9, "lengthScale": 1.0, "filters": null }
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-l2arctic-medium", "speaker": "TNI", "speakerId": 9, "lengthScale": 1.0, "filters": null, "role": "scratch (timing only)",
+        "human": { "status": "casting", "casting": "Young woman (late teens). Clear, quick, observant; calm authority about the temple, breathy under pressure. Light Indian English accent welcome.", "filters": null } }
     },
     {
       "id": "dantak",
@@ -75,7 +77,8 @@
         "transformed": ["armour_spikes", "chest_symbol_bright", "chains"],
         "defeated": ["corruption_leaving"]
       },
-      "voice": { "status": "locked", "engine": "piper", "model": "en_US-john-medium", "speaker": null, "speakerId": null, "lengthScale": 1.15, "filters": "asetrate=22050*0.82,aresample=48000,atempo=1/0.82,lowshelf=g=4:f=180,aecho=0.8:0.6:45|90:0.25|0.15" }
+      "voice": { "status": "locked", "engine": "piper", "model": "en_US-john-medium", "speaker": null, "speakerId": null, "lengthScale": 1.15, "filters": "asetrate=22050*0.82,aresample=48000,atempo=1/0.82,lowshelf=g=4:f=180,aecho=0.8:0.6:45|90:0.25|0.15", "role": "scratch (timing only)",
+        "human": { "status": "casting", "casting": "Adult man, low voice. Slow, controlled, certain; never shouts until Episode 5. A subtle pitch-down is applied in processing.", "filters": "asetrate=48000*0.93,aresample=48000,atempo=1/0.93,lowshelf=g=3:f=160" } }
     },
     {
       "id": "soldier",

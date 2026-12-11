@@ -50,6 +50,7 @@ Use for any job with two or more independent parts: producing an episode or seve
 ## Models
 
 - You (the orchestrator) run on `gpt-6-luna`. Subagents run on `gpt-5.6-luna` (`delegation.model`). Keep the judgment calls (splitting, verifying, final review) with yourself.
+- Supervisor: Claude Opus 5.5 (medium effort) via `node tools/escalate.mjs`, read-only, only when stuck. Follow `escalate-to-supervisor` (at most 2 escalations per problem, 5 per job).
 
 ## Skills to hand each role
 

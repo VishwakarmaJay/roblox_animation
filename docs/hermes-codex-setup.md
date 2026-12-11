@@ -51,6 +51,7 @@ Project-owned guidance is under `.hermes/`:
 - [`shot-director`](../.hermes/skills/shot-director/SKILL.md) — script → 9:16 shot table (coverage, blocking, lenses, moves, cutting).
 - [`character-animation`](../.hermes/skills/character-animation/SKILL.md) — performance with the clip/track system; lists engine requests (expressions).
 - [`dialogue-timing`](../.hermes/skills/dialogue-timing/SKILL.md) — line placement, pauses, L/J cuts, captions, voice-over-bed measurement.
+- [`escalate-to-supervisor`](../.hermes/skills/escalate-to-supervisor/SKILL.md) — when stuck, ask Claude Opus (read-only, `node tools/escalate.mjs`) and continue on its decision.
 - [`voice-recording`](../.hermes/skills/voice-recording/SKILL.md) — free human voices: casting, consent, recording kit, `tools/voice-takes.mjs`.
 
 Models: the orchestrator runs on `gpt-6-luna` (`model.default`); every subagent runs on `gpt-5.6-luna` (`delegation.model`).

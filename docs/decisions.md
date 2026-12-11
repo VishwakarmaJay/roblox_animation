@@ -2,6 +2,20 @@
 
 Decisions that change CLAUDE.md's original plan. Newest first.
 
+## 2026-12-11 — Claude as read-only supervisor for Hermes
+- Creator idea: combine Claude Code with Hermes. Chosen shape: Hermes (gpt-6-luna) stays the orchestrator and gpt-5.6-luna the workers; Claude Opus 5.5 (medium effort) is a **supervisor called only when Hermes is stuck**, so Claude usage stays small. Making Opus the full orchestrator was rejected because it would spend Claude usage on every turn.
+- Bridge: `tools/escalate.mjs` runs the Claude Code CLI headless (`claude -p`, the creator's claude.ai login, no API key) with only Read/Grep/Glob, a JSON schema for the answer, no saved session. Decisions: proceed / retry_differently / fresh_session / ask_creator / stop. Logged to `logs/escalations/` (git-ignored).
+- Hermes skill `escalate-to-supervisor` defines "stuck", the case-file format, auto-continue per decision, limits (2 per problem, 5 per job) and the creator-only list the supervisor can never approve.
+- Not built: pooling two ChatGPT accounts' free quotas (likely against OpenAI's terms on multiple accounts to evade limits); the ChatGPT desktop app cannot be driven by Hermes.
+- Test: a sample case (remaking Ep 1 from v2) got a `proceed` decision with three concrete steps in 18.5 s.
+
+## 2026-12-11 — Script v2.0 approved
+- The creator approved v2.0; it is now `script.md` (LOCKED). v1.1 is kept as `script-v1.1.md` (superseded).
+- `dialogue.json` rebuilt from v2 ids (`e1_l01`…`e5_l12`, 64 lines: Ahan 23, Mira 27, Dantak 14) with acting directions. Old v1.1 lines (`e1_l1`…) remain in the voice manifest so the 30 s cut still builds.
+- Scratch voices generated for all 64 lines; measured speech per episode with them: 54 / 50 / 46 / 46 / 50% of the 54 / 56 / 54 / 55 / 58 s targets.
+- New pronunciation respellings for scratch TTS (need the creator's ear): Dantak → "Dun-tuck", Vayugram → "Vaa-yoo-grum", Vardhan → "Vur-dhun".
+- `recording-kit.md` generated for performers. Episode 1 must be remade from v2.
+
 ## 2026-12-11 — 45–60 s episodes, human voices, dialogue-priority mix
 - Creator decision: episodes are 45–60 s. `season.json` `format.episodeSeconds: [45, 60]`; episodes copy it to `durationRange`, which `tools/spec.mjs` enforces. `npm run check` and `report.json` now show dialogue coverage (target 45–60%).
 - Review of Ep 1 (30 s): 5 lines = 34% of runtime, no introductions, weak hook. Script v2.0 drafted (`script-v2.md`, 54–58 s episodes, 12–14 lines each, ~52–59% speech estimated); v1.1 stays LOCKED until approval.

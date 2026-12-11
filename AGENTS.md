@@ -87,7 +87,7 @@ The overall quality should feel like a professionally directed animated game-wor
 
 ### Current universe
 
-- **Ashes of Dharma — Season 1 is LOCKED** (5 × 30 s, non-commercial). Bible: `creative/story-bibles/ashes-of-dharma/`. Production script: `creative/seasons/ashes-of-dharma-s01/script.md` (v1.1).
+- **Ashes of Dharma — Season 1 is LOCKED** (5 × 45–60 s, non-commercial). Bible: `creative/story-bibles/ashes-of-dharma/`. Production script: `creative/seasons/ashes-of-dharma-s01/script.md` (v2.0); dialogue in `dialogue.json`; performer scripts in `recording-kit.md`.
 - Anything marked LOCKED changes only with the creator's approval. Analytics never change the bible on their own.
 - The engine stays universe-agnostic: new universes are new data folders, not new engine code.
 
@@ -164,6 +164,10 @@ Good parallel units:
 
 Never parallelise: two writers on the same file, two GPU renders, or a step that needs another step's output (dispatch it after that output exists).
 
+## C. Supervisor escalation
+
+Hermes (gpt-6-luna) orchestrates; gpt-5.6-luna subagents do the parallel units. When Hermes is stuck (same failure twice, conflicting findings, a hard trade-off) it writes a short case file and runs `node tools/escalate.mjs --case <file>`: Claude Opus 5.5 at medium effort, via the creator's Claude Code login, **read-only**, returns a structured decision that Hermes then executes (`.hermes/skills/escalate-to-supervisor`). Limits: 2 escalations per problem, 5 per job. The supervisor never approves creator-only decisions (LOCKED canon, publishing, spending, deletions). Logs: `logs/escalations/`.
+
 ---
 
 # 6. PROJECT ARCHITECTURE
@@ -201,7 +205,7 @@ roblox-animation-studio/
         server.mjs                 local static server for the renderer
         voice-takes.mjs (human recordings, recording kit), voice-lines.mjs (scratch TTS),
         sfx-synth.mjs, model-sheet.mjs, location-sheet.mjs,
-        anchors.mjs, contact-sheet.mjs, description.mjs
+        anchors.mjs, contact-sheet.mjs, description.mjs, escalate.mjs (supervisor)
 
     vendor/                        piper/, voices/ (not in Git)
     output/                        <episode>/<profile>/{work/, manifest.json, report.json, <id>_<profile>.mp4}
@@ -267,7 +271,7 @@ Production grade also requires a **human-eye review**: a contact sheet (`tools/c
 | 10. YouTube upload | not started (official API + OAuth, private first, human approval before public) |
 | 11. Analytics | not started (never auto-edits the bible) |
 
-Season 1: moving to 45–60 s episodes. Script v2.0 draft (`creative/seasons/ashes-of-dharma-s01/script-v2.md`) awaits approval; Episode 1 (30 s, v1.1) must be remade to the new format; Episodes 2–5 not yet produced.
+Season 1: script v2.0 approved (45–60 s, 64 lines). Scratch voices and the recording kit are generated; human recordings pending. Episode 1 must be remade from v2 (the 30 s v1.1 cut is superseded); Episodes 2–5 not yet produced.
 
 ---
 

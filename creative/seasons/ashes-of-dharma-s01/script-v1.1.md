@@ -1,6 +1,6 @@
 # Ashes of Dharma — Season 1 Script (v1.1, production script)
 
-**Status:** LOCKED. This is the version production uses.
+**Status:** SUPERSEDED by v2.0 (script.md) on 2026-12-11. Kept for reference.
 **Based on:** [script-original.md](script-original.md) (the creator's v1.0, kept unchanged).
 **Changes in v1.1:** all 7 notes in [script-notes.md](script-notes.md), approved by the creator on 2026-12-01. Changed lines are marked **[v1.1 #n]**.
 

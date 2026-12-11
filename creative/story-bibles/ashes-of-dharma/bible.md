@@ -1,7 +1,7 @@
 # Ashes of Dharma — Story Bible
 
 **Status:** LOCKED as Season 1 (approved by the creator on 2026-12-01).
-**Production script:** [script.md](../../seasons/ashes-of-dharma-s01/script.md) (v1.1). The creator's original is kept unchanged in [script-original.md](../../seasons/ashes-of-dharma-s01/script-original.md).
+**Production script:** [script.md](../../seasons/ashes-of-dharma-s01/script.md) (v2.0, approved 2026-12-11). Earlier: [script-v1.1.md](../../seasons/ashes-of-dharma-s01/script-v1.1.md) and the creator's original [script-original.md](../../seasons/ashes-of-dharma-s01/script-original.md).
 **Format:** 5 episodes × 45–60 s (changed from 30 s on 2026-12-11), vertical 9:16 Shorts, English, block-style 3D.
 **Use:** non-commercial. This matters for licensing (see [Audio and voice sources](#audio-and-voice-sources)).
 

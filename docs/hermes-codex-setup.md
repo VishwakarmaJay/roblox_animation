@@ -1,12 +1,28 @@
 # Hermes and Local Codex Setup
 
-Updated: 2026-12-11
+Updated: 2026-12-11 (model and runtime changed; see "Current Configuration")
 
 ## Purpose
 
 Hermes is configured to use the Codex CLI installed on this Windows laptop, authenticated with the same ChatGPT account used by Codex. It does not use an OpenAI API key.
 
 This is an account bridge through the local Codex app-server, not a connection to the ChatGPT desktop/web interface or its conversation history. Model inference still runs online through OpenAI and consumes the account's available Codex usage. It is not local model inference and is subject to plan eligibility, rate limits, and usage caps.
+
+## Current Configuration (supersedes the settings below)
+
+Hermes was switched to the same model the account's normal Codex uses, and to Hermes' own agent loop:
+
+```yaml
+model:
+  provider: openai-codex
+  default: gpt-6-luna      # was gpt-6.2-sol, which is not in this account's Codex model list
+  openai_runtime: auto     # was codex_app_server
+```
+
+- `gpt-6-luna` is the default in `%USERPROFILE%\.codex\config.toml`; the account's model list shows `gpt-6-luna` and `gpt-5.6-luna` as selectable.
+- The `codex_app_server` runtime failed with `WinError 2`: Hermes looks for `codex` on PATH, but the Codex desktop app's `codex.exe` lives in a version-pinned `WindowsApps` folder and is not on PATH. Putting it on PATH for one run did not fix it.
+- `auto` uses Hermes' own OAuth login, so no `codex` binary is needed. Verified with a live prompt (`ok`).
+- Hermes cannot tell whether a model counts as free or paid on the plan; usage is drawn from the same ChatGPT account limits as Codex.
 
 ## Installed Components
 
